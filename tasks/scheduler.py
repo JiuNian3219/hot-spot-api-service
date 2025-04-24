@@ -1,0 +1,57 @@
+import time
+from apscheduler.schedulers.background import BackgroundScheduler
+from apscheduler.triggers.interval import IntervalTrigger
+from tasks.constants import PLATFORM_SCHEDULE
+
+def import_func(func_path):
+  """动态导入函数"""
+
+  module_name, func_name = func_path.rsplit(".", 1)
+  module = __import__(module_name, fromlist=[func_name])
+  return getattr(module, func_name)
+
+def init_scheduler(app):
+    """初始化定时任务调度器"""
+    scheduler = BackgroundScheduler()
+    
+    # 遍历平台配置，添加定时任务
+    for config in PLATFORM_SCHEDULE.values():
+        func = lambda f=import_func(config["func_path"]) : f(int(time.time()))
+        interval = config["interval"]
+        job_id = config["id"]
+        job_name = config["name"]
+        
+        # 添加定时任务
+        scheduler.add_job(
+            func=func,
+            trigger=IntervalTrigger(**interval),
+            id=job_id,
+            name=job_name,
+            # 替换已存在任务，保证任务不会重复执行
+            replace_existing=True,
+        )
+
+        print("添加定时任务:", job_name)
+
+    
+    # 在应用上下文中启动调度器
+    with app.app_context():
+        scheduler.start()
+        for config in PLATFORM_SCHEDULE.values():
+            job_id = config["id"]
+            job_name = config["name"]
+            job = scheduler.get_job(job_id)
+            # 立即执行一次
+            print(f"定时任务 {job_name} ({job_id}) 立即执行")
+            job.func()
+        print("定时任务调度器已启动")
+    
+    # 当应用终止时关闭调度器
+    app.scheduler = scheduler
+
+    # 保证应用结束时关闭调度器
+    @app.teardown_appcontext
+    def shutdown_scheduler(exception=None):
+        """关闭调度器"""
+        if scheduler.running:
+            scheduler.shutdown(wait=False)

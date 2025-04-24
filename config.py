@@ -1,5 +1,6 @@
 # config.py
 
+# MySql数据库配置
 USERNAME = "root" # 数据库登录用户名
 PASSWORD = "123456" # 数据库登录密码
 HOST = "localhost" # 数据库服务器地址，若为远程服务器填写对应的IP地址，这里是示例地址
@@ -24,3 +25,10 @@ SQLALCHEMY_ECHO = True
 # JSONIFY_PRETTYPRINT_REGULAR配置项，用于设置JSON响应的格式化输出
 # 设为True表示输出格式化的JSON，设为False则输出紧凑的JSON格式，默认值为False
 JSON_SORT_KEYS = False
+
+# REDIS配置
+REDIS_HOST = "localhost" # Redis服务器地址
+REDIS_PORT = 63799 # Redis一般默认端口是6379
+REDIS_DB = 0
+REDIS_PASSWORD = None
+REDIS_DECODE_RESPONSES = True # 是否解码响应，默认为True，表示解码为字符串
