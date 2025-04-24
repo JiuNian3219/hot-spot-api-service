@@ -37,13 +37,18 @@ def init_scheduler(app):
     # 在应用上下文中启动调度器
     with app.app_context():
         scheduler.start()
-        for config in PLATFORM_SCHEDULE.values():
-            job_id = config["id"]
-            job_name = config["name"]
-            job = scheduler.get_job(job_id)
-            # 立即执行一次
-            print(f"定时任务 {job_name} ({job_id}) 立即执行")
-            job.func()
+
+        # 此处立即执行一次任务，不建议在DEBUG模式下使用，每次修改代码都会执行一次，导致产生大量数据库数据
+        # 若数据库内没有数据，取消注释以下代码，执行一次任务，执行后再注释掉
+
+        # for config in PLATFORM_SCHEDULE.values():
+        #     job_id = config["id"]
+        #     job_name = config["name"]
+        #     job = scheduler.get_job(job_id)
+        #     # 立即执行一次
+        #     print(f"定时任务 {job_name} ({job_id}) 立即执行")
+        #     job.func()
+        
         print("定时任务调度器已启动")
     
     # 当应用终止时关闭调度器

@@ -25,8 +25,21 @@ def _save_data_to_file(data: dict) -> None:
     with open(STORAGE_FILE, 'w', encoding='utf-8') as file:
         # indent=4 表示文件缩进4个空格，ensure_ascii=False表示不转义非ASCII字符
         json.dump(data, file, ensure_ascii=False, indent=4)
-        
-    
+
+def _set_redis_crawl_at(platform: str, crawl_at: int) -> None:
+    """设置 Redis 中的最新抓取时间
+
+    Parameters:
+      platform: 平台标识 例如 sspai(少数派)、weibo(微博)、zhihu(知乎)等
+      crawl_at: 最新抓取时间
+    """
+    platform_info = PLATFORM_CONFIG.get(platform)
+    platform_id = platform_info["id"]
+    if redis_store.redis_client:
+        redis_client = redis_store.redis_client
+        key = f"{REDIS_PREFIX}:{platform_id}"
+        redis_client.set(key, crawl_at)
+
 def get_platform_latest_crawl_at(platform: str) -> int:
     """获取平台的最新抓取时间
 
@@ -53,6 +66,9 @@ def get_platform_latest_crawl_at(platform: str) -> int:
         # 如果 Redis 中没有数据，则从文件中读取
         data = _get_data_from_file()
         latest_crawl_at = data.get(platform_id, {}).get("last_crawl_at", 0)
+
+        # 设置 Redis 中的最新抓取时间
+        _set_redis_crawl_at(platform, latest_crawl_at)
         return latest_crawl_at
 
     except Exception as e:
@@ -75,10 +91,7 @@ def set_platform_latest_crawl_at(platform: str, crawl_at: int) -> None:
         platform_id = platform_info["id"]
 
         # 更新 Redis 中的最新抓取时间
-        if redis_store.redis_client:
-            redis_client = redis_store.redis_client
-            key = f"{REDIS_PREFIX}:{platform_id}"
-            redis_client.set(key, crawl_at)
+        _set_redis_crawl_at(platform, crawl_at)
 
         # 更新文件中的最新抓取时间
         data = _get_data_from_file()
