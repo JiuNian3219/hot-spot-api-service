@@ -2,24 +2,26 @@ import time
 from apscheduler.schedulers.background import BackgroundScheduler
 from apscheduler.triggers.interval import IntervalTrigger
 from tasks.constants import PLATFORM_SCHEDULE
-
-def import_func(func_path):
-  """动态导入函数"""
-
-  module_name, func_name = func_path.rsplit(".", 1)
-  module = __import__(module_name, fromlist=[func_name])
-  return getattr(module, func_name)
+from tasks.utils import import_func
 
 def init_scheduler(app):
     """初始化定时任务调度器"""
     scheduler = BackgroundScheduler()
+
+    def create_context_func(func_path):
+        func = import_func(func_path)
+        def wrapped_func():
+            with app.app_context():
+                return func(int(time.time()))
+        return wrapped_func
     
     # 遍历平台配置，添加定时任务
     for config in PLATFORM_SCHEDULE.values():
-        func = lambda f=import_func(config["func_path"]) : f(int(time.time()))
+        func = create_context_func(config["func_path"])
         interval = config["interval"]
         job_id = config["id"]
         job_name = config["name"]
+
         
         # 添加定时任务
         scheduler.add_job(
@@ -60,3 +62,17 @@ def init_scheduler(app):
         """关闭调度器"""
         if scheduler.running:
             scheduler.shutdown(wait=False)
+    
+    @app.route('/run-task/<task_id>')
+    def run_task(task_id):
+        """手动运行指定任务
+
+        Parameters:
+            task_id: 任务 ID
+        
+        """
+        job = scheduler.get_job(task_id)
+        if job:
+            job.func()
+            return f"任务 {task_id} 已执行"
+        return f"任务 {task_id} 不存在", 404
