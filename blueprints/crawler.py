@@ -1,8 +1,11 @@
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, request
+from flask_cors import CORS
 from services.zhihu import get_zhihu_hotspot_from_db, get_zhihu_hotspot_from_db_page
 from blueprints.utils import response_error, response_success, is_page_out_of_bounds
 
 crawler_bp = Blueprint("crawler", __name__, url_prefix="/crawler")
+
+CORS(crawler_bp, resources={r"/*": {"origins": ["http://localhost"], "methods": ["GET"]}})
 
 @crawler_bp.route("/zhihu", methods=["GET"])
 def get_zhihu_hotspot():
