@@ -1,7 +1,7 @@
 import traceback
 from models.hotspot import Hotspot
 from extensions import db
-from service.services.platform_crawl_manager import (
+from services.platform_crawl_manager import (
     get_platform_latest_crawl_at,
     set_platform_latest_crawl_at,
 )
