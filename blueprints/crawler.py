@@ -36,7 +36,7 @@ def get_zhihu_hotspot_page():
     result["items"] = hotspots
     return response_success(result)
 
-@crawler_bp.route("/懂车帝", methods=["GET"])
+@crawler_bp.route("/dongchedi", methods=["GET"])
 def get_dongchedi_hotspot():
     """
     获取懂车帝热搜数据
@@ -46,7 +46,7 @@ def get_dongchedi_hotspot():
     result = [hotspot.to_dict() for hotspot in result]
     return response_success(result)
 
-@crawler_bp.route("/懂车帝/page", methods=["GET"])
+@crawler_bp.route("/dongchedi/page", methods=["GET"])
 def get_dongchedi_hotspot_page():
     """
     获取懂车帝热搜数据
@@ -63,7 +63,7 @@ def get_dongchedi_hotspot_page():
     result["items"] = hotspots
     return response_success(result)
 
-@crawler_bp.route("/腾讯新闻", methods=["GET"])
+@crawler_bp.route("/qqnews/top", methods=["GET"])
 def get_qqnews_top():
     """
     获取腾讯新闻置顶数据
@@ -73,7 +73,7 @@ def get_qqnews_top():
     result = [hotspot.to_dict() for hotspot in result]
     return response_success(result)
 
-@crawler_bp.route("/腾讯新闻", methods=["GET"])
+@crawler_bp.route("/qqnews/hot", methods=["GET"])
 def get_qqnews_hotspot():
     """
     获取腾讯新闻热点数据
@@ -83,7 +83,7 @@ def get_qqnews_hotspot():
     result = [hotspot.to_dict() for hotspot in result]
     return response_success(result)
 
-@crawler_bp.route("/腾讯新闻", methods=["GET"])
+@crawler_bp.route("/qqnews/hot-qa", methods=["GET"])
 def get_qqnews_hotquestion():
     """
     获取腾讯新闻热问数据
@@ -93,7 +93,7 @@ def get_qqnews_hotquestion():
     result = [hotspot.to_dict() for hotspot in result]
     return response_success(result)
 
-@crawler_bp.route("/腾讯新闻/page", methods=["GET"])
+@crawler_bp.route("/qqnews/hot/page", methods=["GET"])
 def get_qqnews_hotspot_page():
     """
     获取腾讯新闻热点分页数据
@@ -110,7 +110,7 @@ def get_qqnews_hotspot_page():
     result["items"] = hotspots
     return response_success(result)
 
-@crawler_bp.route("/腾讯新闻/page", methods=["GET"])
+@crawler_bp.route("/qqnews/hot-qa/page", methods=["GET"])
 def get_qqnews_hotquestion_page():
     """
     获取腾讯新闻热问分页数据

@@ -22,14 +22,14 @@ def fetch_qqnews_spot_to_db(crawl_at) -> None:
         # 获取腾讯新闻置顶，热点数据
         hot_gov_search, hot_spot_list = get_hot_news_from_qqnews()
 
-        new_hot_questions = []
+        new_gov_search = []
         # 遍历置顶数据，提取并存入数据库
         for question in hot_gov_search:
             data = extract_hotspot_db_fields(question)
             data["platform"] = PLATFORM_CONFIG["腾讯新闻"]["id"]
             data["section"] = PLATFORM_CONFIG["腾讯新闻"]["sections"]["置顶"]
             data["crawl_at"] = crawl_at
-            new_hot_questions.append(data)
+            new_gov_search.append(data)
         
         # 获取腾讯新闻热点数据
         new_hot_spot_list = []
@@ -54,16 +54,9 @@ def fetch_qqnews_spot_to_db(crawl_at) -> None:
             new_hot_search.append(data)
 
         # 批量插入数据到数据库
-        if new_hot_questions:
-            db.session.bulk_insert_mappings(Hotspot, new_hot_questions)
-            db.session.commit()
-
-        if new_hot_spot_list:
-            db.session.bulk_insert_mappings(Hotspot, new_hot_spot_list)
-            db.session.commit()
-
-        if new_hot_search:
-            db.session.bulk_insert_mappings(Hotspot, new_hot_search)
+        new_hot = [*new_gov_search, *new_hot_spot_list, *new_hot_search]
+        if new_gov_search or new_hot_spot_list or new_hot_search:
+            db.session.bulk_insert_mappings(Hotspot, new_hot)
             db.session.commit()
 
         # 更新平台最新抓取时间

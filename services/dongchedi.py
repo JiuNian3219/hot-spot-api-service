@@ -18,21 +18,21 @@ def fetch_dongchedi_hotspot_to_db(crawl_at) -> None:
 
     """
     try:
-        # 获取知乎热榜数据
-        hot_questions = get_hot_search_from_dongchedi()
+        # 获取懂车帝热榜数据
+        hot_searches = get_hot_search_from_dongchedi()
 
-        new_hot_questions = []
+        new_hot_searches = []
         # 遍历热榜数据，提取并存入数据库
-        for question in hot_questions:
+        for question in hot_searches:
             data = extract_hotspot_db_fields(question)
             data["platform"] = PLATFORM_CONFIG["懂车帝"]["id"]
             data["section"] = PLATFORM_CONFIG["懂车帝"]["sections"]["热搜"]
             data["crawl_at"] = crawl_at
-            new_hot_questions.append(data)
+            new_hot_searches.append(data)
 
         # 批量插入数据到数据库
-        if new_hot_questions:
-            db.session.bulk_insert_mappings(Hotspot, new_hot_questions)
+        if new_hot_searches:
+            db.session.bulk_insert_mappings(Hotspot, new_hot_searches)
             db.session.commit()
 
         # 更新平台最新抓取时间
