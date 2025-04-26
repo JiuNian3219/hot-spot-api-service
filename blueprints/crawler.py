@@ -1,7 +1,7 @@
 from flask import Blueprint, request
 from flask_cors import CORS
 from services.zhihu import get_zhihu_hotspot_from_db, get_zhihu_hotspot_from_db_page
-from services.dongchedi import get_dongchedi_hotspot_from_db, get_dongchedi_hotspot_from_db_page
+from services.dongchedi import get_dongchedi_hotspot_from_db
 from services.qqnews import get_qqnews_top_from_db,get_qqnews_hotspot_from_db,get_qqnews_hotquestion_from_db,get_qqnews_hotspot_from_db_page,get_qqnews_hotquestion_from_db_page
 from blueprints.utils import response_error, response_success, is_page_out_of_bounds
 
