@@ -16,6 +16,12 @@ __pycache__/
 # C extensions
 *.so
 
+# 本地存储的数据文件
+.data/
+
+# 环境配置
+.vscode/
+
 # Distribution / packaging
 .Python
 build/

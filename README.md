@@ -1,4 +1,4 @@
-# 今日大事一站知API服务器
+# 今日事一站知API服务器
 
 ## 项目开发
 
@@ -13,17 +13,20 @@ redis 6.0 以上
 下载地址：https://github.com/redis-windows/redis-windows
 
 
-![[./doc/image/redis-1.png|200]]
+![image](./doc/image/redis-1.png)
 
 选择Releases 最新版本
 
-![[./doc/image/redis-2.png|200]]
+![image](./doc/image/redis-2.png)
+
 下载框选版本，并解压至你指定的目录下
 
-![[./doc/image/redis-3.png|200]]
+![image](./doc/image/redis-3.png)
+
 根据README.zh_CN.md文件中的说明，运行服务
 
-![[./doc/image/redis-4.png|200]]
+![image](./doc/image/redis-4.png)
+
 最后，请把redis-server设置为开机自启
 
 ### 项目拉取
@@ -53,7 +56,7 @@ pip install -r requirements.txt
 ### 数据库配置
 在`config.py`中配置数据库连接信息
 
-![[./doc/image/db-1.png|200]]
+![image](./doc/image/db-1.png)
 
 只要MYSQL数据库中建库即可，Flask会自动建表
 ```sql
@@ -71,11 +74,14 @@ python app.py
 ### 测试成功
 访问 http://127.0.0.1:5000/crawler/zhihu
 
-![[./doc/image/test-1.png|200]]
+![image](./doc/image/test-1.png)
+
 若出现如图所示，则表示服务启动成功
 
 ### 注意事项
 - 运行时，请确保mysql和redis服务都已启动
 - 确保自己在虚拟环境中运行，即命令行前面有(venv)
-  ![[./doc/image/venv-1.jpg|200]]
+
+  ![image](./doc/image/venv-1.jpg)
+
 - 开发时请启动debug模式，[启动教程](https://blog.csdn.net/QAQterrible/article/details/114435486?fromshare=blogdetail&sharetype=blogdetail&sharerId=114435486&sharerefer=PC&sharesource=m0_74187645&sharefrom=from_link)
