@@ -43,7 +43,7 @@ def get_hot_topics_from_baidutieba():
     """
     try:
         webpage = fetch_webpage(BAIDUTIEBA_HOT_TOPIC_URL, BAIDUTIEBA_REQUEST_HEADERS)
-        soup = BeautifulSoup(webpage, 'lxml')
+        soup = BeautifulSoup(webpage, 'html.parser')
         hot_topics = []
         hot_topic_elements = soup.select('.topic-top-list .topic-top-item')
         

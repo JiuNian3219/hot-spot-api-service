@@ -10,7 +10,7 @@ def get_hot_search_from_dongchedi():
     """
     try:
         webpage = fetch_webpage(DONGCHEDI_BASE_URL, REQUEST_HEADERS)
-        soup = BeautifulSoup(webpage, "lxml")
+        soup = BeautifulSoup(webpage, "html.parser")
         hot_searches = []
         # 查找包含热榜数据的 ol 元素
         hot_search_elements = soup.select("ol.jsx-4163308028 li")
@@ -20,7 +20,7 @@ def get_hot_search_from_dongchedi():
             link_element = li_element.select_one("a")
             p_element = link_element.select_one("p")
             hot_search_info["title"] = p_element.text
-            hot_search_info["url"] = f"{DONGCHEDI_BASE_URL}{link_element.get("href", "")}"
+            hot_search_info["url"] = f"{DONGCHEDI_BASE_URL}{link_element.get('href', '')}"
             hot_searches.append(hot_search_info)
         return hot_searches
     except Exception as e:

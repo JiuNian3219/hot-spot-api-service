@@ -149,7 +149,7 @@ def _get_ranked_articles_from_36kr(rank_type):
         date_string = datetime.now().strftime("%Y-%m-%d")
         first_page_url = f"{config['base_url']}{date_string}/1"
         webpage = fetch_webpage(first_page_url, REQUEST_HEADERS, "utf-8")
-        soup = BeautifulSoup(webpage, "lxml")
+        soup = BeautifulSoup(webpage, "html.parser")
 
         articles = []
         page_count = len(soup.select(".page-count"))
@@ -159,7 +159,7 @@ def _get_ranked_articles_from_36kr(rank_type):
             if page_num > 1:
                 page_url = f"{config['base_url']}{date_string}/{page_num}"
                 webpage = fetch_webpage(page_url, REQUEST_HEADERS, "utf-8")
-                soup = BeautifulSoup(webpage, "lxml")
+                soup = BeautifulSoup(webpage, "html.parser")
 
             article_elements = soup.select(".kr-shadow-content")
 
@@ -189,7 +189,7 @@ def get_web_news_from_36kr():
     """
     try:
         webpage = fetch_webpage(KR_WEB_NEWS_URL, REQUEST_HEADERS, "utf-8")
-        soup = BeautifulSoup(webpage, "lxml")
+        soup = BeautifulSoup(webpage, "html.parser")
         web_news = []
         web_news_elements = soup.select(".information-flow-item")
 
@@ -212,7 +212,7 @@ def get_new_flash_from_36kr():
     """
     try:
         webpage = fetch_webpage(KR_NEW_FLASH_URL, REQUEST_HEADERS)
-        soup = BeautifulSoup(webpage, "lxml")
+        soup = BeautifulSoup(webpage, "html.parser")
         new_flashes = []
         new_flashes_elements = soup.select(".flow-item")
 

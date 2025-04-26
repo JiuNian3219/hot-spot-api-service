@@ -20,22 +20,22 @@ def fetch_qqnews_spot_to_db(crawl_at) -> None:
     """
     try:
         # 获取腾讯新闻置顶，热点数据
-        hot_gov_search, hot_spot_list = get_hot_news_from_qqnews()
+        hot_gov_articles, hot_spot_list = get_hot_news_from_qqnews()
 
-        new_gov_search = []
+        new_gov_articles = []
         # 遍历置顶数据，提取并存入数据库
-        for question in hot_gov_search:
-            data = extract_hotspot_db_fields(question)
+        for article in hot_gov_articles:
+            data = extract_hotspot_db_fields(article)
             data["platform"] = PLATFORM_CONFIG["腾讯新闻"]["id"]
             data["section"] = PLATFORM_CONFIG["腾讯新闻"]["sections"]["置顶"]
             data["crawl_at"] = crawl_at
-            new_gov_search.append(data)
+            new_gov_articles.append(data)
         
         # 获取腾讯新闻热点数据
         new_hot_spot_list = []
         # 遍历热点数据，提取并存入数据库
-        for question in hot_spot_list:
-            data = extract_hotspot_db_fields(question)
+        for hotspot in hot_spot_list:
+            data = extract_hotspot_db_fields(hotspot)
             data["platform"] = PLATFORM_CONFIG["腾讯新闻"]["id"]
             data["section"] = PLATFORM_CONFIG["腾讯新闻"]["sections"]["热点"]
             data["crawl_at"] = crawl_at
@@ -49,13 +49,13 @@ def fetch_qqnews_spot_to_db(crawl_at) -> None:
         for question in hot_search:
             data = extract_hotspot_db_fields(question)
             data["platform"] = PLATFORM_CONFIG["腾讯新闻"]["id"]
-            data["section"] = PLATFORM_CONFIG["腾讯新闻"]["sections"]["置顶"]
+            data["section"] = PLATFORM_CONFIG["腾讯新闻"]["sections"]["热问"]
             data["crawl_at"] = crawl_at
             new_hot_search.append(data)
 
         # 批量插入数据到数据库
-        new_hot = [*new_gov_search, *new_hot_spot_list, *new_hot_search]
-        if new_gov_search or new_hot_spot_list or new_hot_search:
+        new_hot = [*new_gov_articles, *new_hot_spot_list, *new_hot_search]
+        if new_gov_articles or new_hot_spot_list or new_hot_search:
             db.session.bulk_insert_mappings(Hotspot, new_hot)
             db.session.commit()
 

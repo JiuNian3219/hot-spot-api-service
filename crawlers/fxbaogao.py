@@ -12,7 +12,7 @@ def get_reports_from_fxbaogao():
     """
     try:
         webpage = fetch_webpage(FXBAOGAO_BASE_URL, REQUEST_HEADERS)
-        soup = BeautifulSoup(webpage, 'lxml')
+        soup = BeautifulSoup(webpage, 'html.parser')
         reports = []
         report_elements = soup.select('.ant-card-body .style_report__ZfacW .text-ellipsis.style_rCard__1t1MC')
         

@@ -104,9 +104,15 @@ def parse_timestamp(
     Returns:
         格式化的时间字符串
     """
+    if not timestamp:
+        return ""
+
     if isinstance(timestamp, str):
         timestamp = int(timestamp)
-
+    
+    if timestamp < 0:
+        return ""
+    
     if unit == "ms":
         timestamp = timestamp / 1000
 
