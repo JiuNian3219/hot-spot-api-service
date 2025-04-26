@@ -5,9 +5,14 @@ from extensions import redis_store
 from services.constants import PLATFORM_CONFIG, REDIS_PREFIX
 
 # 文件存储配置
-STORAGE_FILE = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'data', 'platform_data.json')
+STORAGE_FILE = os.path.join(os.path.dirname(os.path.dirname(__file__)), '.data', 'platform_data.json')
 # 确保存储目录存在
 os.makedirs(os.path.dirname(STORAGE_FILE), exist_ok=True)
+
+# 如果文件不存在，则创建文件并设置默认内容
+if not os.path.exists(STORAGE_FILE):
+    with open(STORAGE_FILE, 'w', encoding='utf-8') as file:
+        json.dump({}, file, )
 
 def _get_data_from_file() -> dict:
     """从文件中读取数据"""

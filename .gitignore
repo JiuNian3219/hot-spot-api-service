@@ -16,6 +16,9 @@ __pycache__/
 # C extensions
 *.so
 
+# 本地存储的数据文件
+.data/
+
 # Distribution / packaging
 .Python
 build/
@@ -168,6 +171,3 @@ cython_debug/
 #.idea/
 
 # End of https://www.toptal.com/developers/gitignore/api/flask
-
-# 本地存储的数据文件
-data/platform_data.json
