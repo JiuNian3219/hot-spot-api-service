@@ -33,7 +33,7 @@ def init_scheduler(app):
             replace_existing=True,
         )
 
-        print("添加定时任务:", job_name)
+        print("添加定时任务:", job_name, "ID:", job_id, "间隔:", interval)
 
     
     # 在应用上下文中启动调度器
