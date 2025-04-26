@@ -2,7 +2,7 @@ import time
 from flask_apscheduler import APScheduler
 from apscheduler.triggers.interval import IntervalTrigger
 from tasks.constants import PLATFORM_SCHEDULE
-from tasks.utils import import_func, convert_time_to_seconds
+from tasks.utils import import_func
 
 def init_scheduler(app):
     """初始化定时任务调度器"""
@@ -66,7 +66,6 @@ def init_scheduler(app):
             task_id: 任务 ID
         
         """
-        print("当前任务 ID 列表:", [job.id for job in scheduler.get_jobs()])
         job = scheduler.get_job(task_id)
         if job:
             job.func()
