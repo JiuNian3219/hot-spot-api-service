@@ -33,7 +33,7 @@ def init_scheduler(app):
             replace_existing=True,
         )
 
-        print("添加定时任务:", job_name)
+        print("添加定时任务:", job_name, "ID:", job_id, "间隔:", interval, "测试地址：", f"http://127.0.0.1:5000/run-task/{job_id}")
 
     
     # 在应用上下文中启动调度器
@@ -51,7 +51,7 @@ def init_scheduler(app):
         #     print(f"定时任务 {job_name} ({job_id}) 立即执行")
         #     job.func()
         
-        print("定时任务调度器已启动")
+        # print("定时任务调度器已启动")
     
     # 当应用终止时关闭调度器
     app.scheduler = scheduler
