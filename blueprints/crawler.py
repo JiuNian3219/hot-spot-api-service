@@ -1,6 +1,8 @@
 from flask import Blueprint, request
 from flask_cors import CORS
 from services.zhihu import get_zhihu_hotspot_from_db, get_zhihu_hotspot_from_db_page
+from services.dongchedi import get_dongchedi_hotspot_from_db, get_dongchedi_hotspot_from_db_page
+from services.qqnews import get_qqnews_top_from_db,get_qqnews_hotspot_from_db,get_qqnews_hotquestion_from_db,get_qqnews_hotspot_from_db_page,get_qqnews_hotquestion_from_db_page
 from blueprints.utils import response_error, response_success, is_page_out_of_bounds
 
 crawler_bp = Blueprint("crawler", __name__, url_prefix="/crawler")
@@ -30,6 +32,97 @@ def get_zhihu_hotspot_page():
 
     # 调用服务层函数获取数据
     result = get_zhihu_hotspot_from_db_page(page, page_size)
+    hotspots = [hotspot.to_dict() for hotspot in result["items"]] 
+    result["items"] = hotspots
+    return response_success(result)
+
+@crawler_bp.route("/懂车帝", methods=["GET"])
+def get_dongchedi_hotspot():
+    """
+    获取懂车帝热搜数据
+    """
+    # 调用服务层函数获取数据
+    result = get_dongchedi_hotspot_from_db()
+    result = [hotspot.to_dict() for hotspot in result]
+    return response_success(result)
+
+@crawler_bp.route("/懂车帝/page", methods=["GET"])
+def get_dongchedi_hotspot_page():
+    """
+    获取懂车帝热搜数据
+    """
+    # 获取请求参数
+    page = int(request.args.get("page", 1))
+    page_size = int(request.args.get("page_size", 10))
+    if is_page_out_of_bounds(page, page_size):
+        return response_error("page 或 page_size 不合理")
+
+    # 调用服务层函数获取数据
+    result = get_dongchedi_hotspot_from_db_page(page, page_size)
+    hotspots = [hotspot.to_dict() for hotspot in result["items"]] 
+    result["items"] = hotspots
+    return response_success(result)
+
+@crawler_bp.route("/腾讯新闻", methods=["GET"])
+def get_qqnews_top():
+    """
+    获取腾讯新闻置顶数据
+    """
+    # 调用服务层函数获取数据
+    result = get_qqnews_top_from_db()
+    result = [hotspot.to_dict() for hotspot in result]
+    return response_success(result)
+
+@crawler_bp.route("/腾讯新闻", methods=["GET"])
+def get_qqnews_hotspot():
+    """
+    获取腾讯新闻热点数据
+    """
+    # 调用服务层函数获取数据
+    result = get_qqnews_hotspot_from_db()
+    result = [hotspot.to_dict() for hotspot in result]
+    return response_success(result)
+
+@crawler_bp.route("/腾讯新闻", methods=["GET"])
+def get_qqnews_hotquestion():
+    """
+    获取腾讯新闻热问数据
+    """
+    # 调用服务层函数获取数据
+    result = get_qqnews_hotquestion_from_db()
+    result = [hotspot.to_dict() for hotspot in result]
+    return response_success(result)
+
+@crawler_bp.route("/腾讯新闻/page", methods=["GET"])
+def get_qqnews_hotspot_page():
+    """
+    获取腾讯新闻热点分页数据
+    """
+    # 获取请求参数
+    page = int(request.args.get("page", 1))
+    page_size = int(request.args.get("page_size", 10))
+    if is_page_out_of_bounds(page, page_size):
+        return response_error("page 或 page_size 不合理")
+
+    # 调用服务层函数获取数据
+    result = get_qqnews_hotspot_from_db_page(page, page_size)
+    hotspots = [hotspot.to_dict() for hotspot in result["items"]] 
+    result["items"] = hotspots
+    return response_success(result)
+
+@crawler_bp.route("/腾讯新闻/page", methods=["GET"])
+def get_qqnews_hotquestion_page():
+    """
+    获取腾讯新闻热问分页数据
+    """
+    # 获取请求参数
+    page = int(request.args.get("page", 1))
+    page_size = int(request.args.get("page_size", 10))
+    if is_page_out_of_bounds(page, page_size):
+        return response_error("page 或 page_size 不合理")
+
+    # 调用服务层函数获取数据
+    result = get_qqnews_hotquestion_from_db_page(page, page_size)
     hotspots = [hotspot.to_dict() for hotspot in result["items"]] 
     result["items"] = hotspots
     return response_success(result)
