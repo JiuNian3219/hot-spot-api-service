@@ -18,11 +18,11 @@ def fetch_xfz_hotspot_to_db(crawl_at) -> None:
 
     """
     try:
-        # 获取知乎热榜数据
-        reports = get_articles_from_xfz()
+        # 获取小饭桌热点数据
+        reports = get_articles_from_xfz("hot")
 
         new_hot_questions = []
-        # 遍历热榜数据，提取并存入数据库
+        # 遍历热点数据，提取并存入数据库
         for question in reports:
             data = extract_hotspot_db_fields(question)
             data["platform"] = PLATFORM_CONFIG["小饭桌"]["id"]
@@ -61,7 +61,7 @@ def get_xfz_hotspot_from_db() -> list:
         # 获取最新抓取时间
         latest_crawl_at = get_platform_latest_crawl_at("小饭桌")
 
-        # 从数据库获取热榜数据
+        # 从数据库获取热点数据
         xfz_hotspots = Hotspot.query.filter_by(
             platform=PLATFORM_CONFIG["小饭桌"]["id"],
             section=PLATFORM_CONFIG["小饭桌"]["sections"]["热点"],
