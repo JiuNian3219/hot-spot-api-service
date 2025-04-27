@@ -38,13 +38,13 @@ PLATFORM_SCHEDULE = {
     },
     "少数派": {
         "func_path": "services.sspai.fetch_sspai_hotspot_to_db",
-        "interval": {"minutes": 20},
+        "interval": { "hours": 2},
         "id": "sspai",
         "name": "抓取少数派数据",
     },
     "小饭桌": {
         "func_path": "services.xfz.fetch_xfz_hotspot_to_db",
-        "interval": {"minutes": 20},
+        "interval": {"days": 1},
         "id": "xfz",
         "name": "抓取小饭桌数据",
     },
