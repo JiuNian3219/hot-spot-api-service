@@ -90,7 +90,7 @@ def _get_articles_from_sspai(section):
                     "tag": "热门文章",
                     "released": False,
                 },
-                "error": "获取少数派热门文章失败",
+                "error": "获取少数派最新文章失败",
             },
             "recommended": {
                 "url": SSPAI_RECOMMENDED_ARTICLES_API,
@@ -120,7 +120,7 @@ def _get_articles_from_sspai(section):
             sleep(1)
         return articles
     except Exception as e:
-        print(f"{config["error"]}: {e}")
+        print(f"{config['error']}: {e}")
         print("详细错误信息:")
         traceback.print_exc()
         raise
