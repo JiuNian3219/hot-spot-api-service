@@ -86,7 +86,7 @@ def get_hot_xfz_hotspot_from_db() -> list:
         print("详细错误信息:")
         traceback.print_exc()
         raise e
-def get_new_xfz_hotspot_from_db() -> list:
+def get_latest_xfz_hotspot_from_db() -> list:
     """从数据库获取小饭桌最新资讯数据
 
     Parameters:
@@ -154,7 +154,7 @@ def get_xfz_hotspot_from_db_page(page: int, page_size: int) -> list:
         traceback.print_exc()
         raise e
 
-def get_xfz_newspot_from_db_page(page: int, page_size: int) -> list:
+def get_latest_xfz_hotspot_from_db_page(page: int, page_size: int) -> list:
     """从数据库获取小饭桌最新资讯数据
 
     Parameters:

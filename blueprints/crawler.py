@@ -21,14 +21,14 @@ from services.qqnews import (
 from services.sspai import (
     get_latest_sspai_hotspot_from_db,
     get_recommend_sspai_hotspot_from_db,
-    get_sspai_hotspot_from_db_page,
-    get_sspai_recommendspot_from_db_page,
+    get_latest_sspai_hotspot_from_db_page,
+    get_recommend_sspai_hotspot_from_db_page,
 )
 from services.xfz import (
     get_hot_xfz_hotspot_from_db,
-    get_new_xfz_hotspot_from_db,
+    get_latest_xfz_hotspot_from_db,
     get_xfz_hotspot_from_db_page,
-    get_xfz_newspot_from_db_page,
+    get_latest_xfz_hotspot_from_db_page,
 )
 from blueprints.utils import response_error, response_success, is_page_out_of_bounds
 
@@ -212,7 +212,7 @@ def get_qqnews_hotquestion_page():
 @crawler_bp.route("/sspai/latest", methods=["GET"])
 def get_sspai_hotspot():
     """
-    获取小饭桌最新数据
+    获取少数派最新数据
     """
     # 调用服务层函数获取数据
     result = get_latest_sspai_hotspot_from_db()
@@ -220,7 +220,7 @@ def get_sspai_hotspot():
     return response_success(result)
 
 @crawler_bp.route("/sspai/recommend", methods=["GET"])
-def get_sspai_recommendspot():
+def get_recommend_sspai_hotspot():
     """
     获取少数派推荐数据
     """
@@ -241,13 +241,13 @@ def get_sspai_hotspot_page():
         return response_error("page 或 page_size 不合理")
 
     # 调用服务层函数获取数据
-    result = get_sspai_hotspot_from_db_page(page, page_size)
+    result = get_latest_sspai_hotspot_from_db_page(page, page_size)
     hotspots = [hotspot.to_dict() for hotspot in result["items"]]
     result["items"] = hotspots
     return response_success(result)
 
 @crawler_bp.route("/sspai/recommend/page", methods=["GET"])
-def get_sspai_recommendspot_page():
+def get_recommend_sspai_hotspot_page():
     """
     获取少数派推荐分页数据
     """
@@ -258,7 +258,7 @@ def get_sspai_recommendspot_page():
         return response_error("page 或 page_size 不合理")
 
     # 调用服务层函数获取数据
-    result = get_sspai_recommendspot_from_db_page(page, page_size)
+    result = get_recommend_sspai_hotspot_from_db_page(page, page_size)
     hotspots = [hotspot.to_dict() for hotspot in result["items"]]
     result["items"] = hotspots
     return response_success(result)
@@ -274,12 +274,12 @@ def get_xfz_hotspot():
     return response_success(result)
 
 @crawler_bp.route("/xfz/latest", methods=["GET"])
-def get_xfz_latestspot():
+def get_latest_xfz_hotspot():
     """
     获取小饭桌的最新资讯数据
     """
     # 调用服务层函数获取数据
-    result = get_new_xfz_hotspot_from_db()
+    result = get_latest_xfz_hotspot_from_db()
     result = [hotspot.to_dict() for hotspot in result]
     return response_success(result)
 
@@ -301,7 +301,7 @@ def get_xfz_hotspot_page():
     return response_success(result)
 
 @crawler_bp.route("/xfz/latest/page", methods=["GET"])
-def get_xfz_newspot_page():
+def get_latest_xfz_hotspot_page():
     """
     获取小饭桌最新资讯分页数据
     """
@@ -312,7 +312,7 @@ def get_xfz_newspot_page():
         return response_error("page 或 page_size 不合理")
 
     # 调用服务层函数获取数据
-    result = get_xfz_newspot_from_db_page(page, page_size)
+    result = get_latest_xfz_hotspot_from_db_page(page, page_size)
     hotspots = [hotspot.to_dict() for hotspot in result["items"]]
     result["items"] = hotspots
     return response_success(result)

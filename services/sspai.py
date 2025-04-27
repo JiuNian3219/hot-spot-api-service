@@ -114,7 +114,7 @@ def get_recommend_sspai_hotspot_from_db() -> list:
         raise e
     
 
-def get_sspai_hotspot_from_db_page(page: int, page_size: int) -> list:
+def get_latest_sspai_hotspot_from_db_page(page: int, page_size: int) -> list:
     """从数据库获取少数派最新数据
 
     Parameters:
@@ -154,7 +154,7 @@ def get_sspai_hotspot_from_db_page(page: int, page_size: int) -> list:
         traceback.print_exc()
         raise e
     
-def get_sspai_recommendspot_from_db_page(page: int, page_size: int) -> list:
+def get_recommend_sspai_hotspot_from_db_page(page: int, page_size: int) -> list:
     """从数据库获取少数派推荐数据
 
     Parameters:
