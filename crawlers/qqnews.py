@@ -18,18 +18,19 @@ def _extract_hot_news(json_data, order):
     Returns:
         热点信息字典
     """
+    authors = []
+    if json_data.get("card"):
+        authors.append({
+            "name": json_data["source"],
+            "url": f"{QQNEWS_BASE_URL}/omn/author/{json_data['card']['suid']}",
+        })
     return {
         "order": order,
         "title": json_data.get("title"),
         "url": json_data.get("url"),
         "intro": json_data.get("abstract"),
         "photo_url": json_data.get("thumbnails_qqnews_photo", [""])[0],
-        "authors": [
-            {
-                "name": json_data.get("source"),
-                "url": f"{QQNEWS_BASE_URL}/omn/author/{json_data["card"]["suid"]}",
-            }
-        ],
+        "authors": authors,
         "hot": json_data["hotEvent"]["hotScore"],
         "comment_count": json_data.get("commentNum"),
         "likes": json_data.get("likeInfo"),

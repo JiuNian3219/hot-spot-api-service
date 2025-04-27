@@ -26,7 +26,7 @@ def _process_time_string(time_string):
         time_string = f"{yesterday.year}-{yesterday.month:02}-{yesterday.day:02} {time_string.replace('昨日', '').strip()}"
     elif "月" in time_string and "日" in time_string:
         year_now = datetime.now().year
-        time_string = f"{year_now}-{time_string.replace("月", "-").replace("日", "")}"
+        time_string = f"{year_now}-{time_string.replace('月', '-').replace('日', '')}"
     else:
         time_string = time_string.replace(".", "-")
     return time_string
@@ -75,7 +75,7 @@ def get_hot_articles_from_ithome():
     """
     try:
       webpage = fetch_webpage(ITHOME_HOT_ARTICLES_URL, REQUEST_HEADERS)
-      soup = BeautifulSoup(webpage, "lxml")
+      soup = BeautifulSoup(webpage, "html.parser")
 
       articles = []
       article_elements = soup.select(".rank-box .placeholder.one-img-plc a")
@@ -109,7 +109,7 @@ def get_new_articles_from_ithome():
     """
     try:
       webpage = fetch_webpage(ITHOME_NEW_ARTICLES_URL, REQUEST_HEADERS)
-      soup = BeautifulSoup(webpage, "lxml")
+      soup = BeautifulSoup(webpage, "html.parser")
 
       new_articles = []
       article_elements = soup.select(".content .placeholder.one-img-plc a")
