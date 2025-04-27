@@ -18,6 +18,8 @@ from services.qqnews import (
     get_qqnews_hotspot_from_db_page,
     get_qqnews_hotquestion_from_db_page,
 )
+from services.sspai import get_latest_sspai_hotspot_from_db
+from services.xfz import get_hot_xfz_hotspot_from_db
 from blueprints.utils import response_error, response_success, is_page_out_of_bounds
 
 crawler_bp = Blueprint("crawler", __name__, url_prefix="/crawler")
@@ -195,4 +197,25 @@ def get_qqnews_hotquestion_page():
     result = get_qqnews_hotquestion_from_db_page(page, page_size)
     hotspots = [hotspot.to_dict() for hotspot in result["items"]]
     result["items"] = hotspots
+    return response_success(result)
+
+@crawler_bp.route("/sspai", methods=["GET"])
+def get_sspai_hotspot():
+    """
+    获取少数派最新数据
+    """
+    # 调用服务层函数获取数据
+    result = get_latest_sspai_hotspot_from_db()
+    result = [hotspot.to_dict() for hotspot in result]
+    return response_success(result)
+
+
+@crawler_bp.route("/xfz", methods=["GET"])
+def get_xfz_hotspot():
+    """
+    获取少数派最新数据
+    """
+    # 调用服务层函数获取数据
+    result = get_hot_xfz_hotspot_from_db()
+    result = [hotspot.to_dict() for hotspot in result]
     return response_success(result)

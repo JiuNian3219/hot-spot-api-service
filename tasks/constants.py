@@ -36,4 +36,16 @@ PLATFORM_SCHEDULE = {
         "id": "thepaper",
         "name": "抓取澎湃新闻热榜",
     },
+    "少数派": {
+        "func_path": "services.sspai.fetch_sspai_hotspot_to_db",
+        "interval": {"minutes": 20},
+        "id": "sspai",
+        "name": "抓取少数派数据",
+    },
+    "小饭桌": {
+        "func_path": "services.xfz.fetch_xfz_hotspot_to_db",
+        "interval": {"minutes": 20},
+        "id": "xfz",
+        "name": "抓取小饭桌数据",
+    },
 }
