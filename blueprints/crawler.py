@@ -84,7 +84,7 @@ def get_fxbaogao_hotspot_month():
     获取发现报告月榜数据
     """
     # 调用服务层函数获取数据
-    result = get_fxbaogao_hotspot_from_db_month()
+    result = get_monthly_fxbaogao_hotspot_from_db()
     result = [hotspot.to_dict() for hotspot in result]
     return response_success(result)
 
