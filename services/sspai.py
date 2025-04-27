@@ -84,3 +84,112 @@ def get_latest_sspai_hotspot_from_db() -> list:
         print("详细错误信息:")
         traceback.print_exc()
         raise e
+    
+def get_recommend_sspai_hotspot_from_db() -> list:
+    """从数据库获取少数派推荐数据
+
+    Parameters:
+      crawl_at: 时间戳，用于记录抓取时间
+
+    Returns:
+      推荐数据列表
+    """
+    try:
+        # 获取最新抓取时间
+        latest_crawl_at = get_platform_latest_crawl_at("少数派")
+
+        # 从数据库获取新榜数据
+        sspai_recommendspots = Hotspot.query.filter_by(
+            platform=PLATFORM_CONFIG["少数派"]["id"],
+            section=PLATFORM_CONFIG["少数派"]["sections"]["推荐"],
+            crawl_at=latest_crawl_at,
+        ).all()
+
+        return sspai_recommendspots
+
+    except Exception as e:
+        print("从数据库中获取少数派最新榜数据失败:", e)
+        print("详细错误信息:")
+        traceback.print_exc()
+        raise e
+    
+
+def get_sspai_hotspot_from_db_page(page: int, page_size: int) -> list:
+    """从数据库获取少数派最新数据
+
+    Parameters:
+        page: 页码
+        page_size: 每页大小
+
+    Returns:
+        最新数据列表
+        {
+            "pages": 总页数,
+            "page": 当前页码,
+            "per_page": 每页大小,
+            "items": 最新数据列表,
+            "total": 总数据条数}
+    """
+    try:
+        # 获取最新抓取时间
+        latest_crawl_at = get_platform_latest_crawl_at("少数派")
+
+        # 从数据库获取最新数据，并根据order排序
+        sspai_hotspots = Hotspot.query.filter_by(
+            platform=PLATFORM_CONFIG["少数派"]["id"],
+            section=PLATFORM_CONFIG["少数派"]["sections"]["最新"],
+            crawl_at=latest_crawl_at,
+        ).order_by(Hotspot.order).paginate(page=page, per_page=page_size)
+
+        return {
+          "pages": sspai_hotspots.pages,
+          "page": sspai_hotspots.page,
+          "per_page": sspai_hotspots.per_page,
+          "items": sspai_hotspots.items,
+          "total": sspai_hotspots.total,
+        }
+    except Exception as e:
+        print("从数据库中获取少数派最新数据失败:", e)
+        print("详细错误信息:")
+        traceback.print_exc()
+        raise e
+    
+def get_sspai_recommendspot_from_db_page(page: int, page_size: int) -> list:
+    """从数据库获取少数派推荐数据
+
+    Parameters:
+        page: 页码
+        page_size: 每页大小
+
+    Returns:
+        推荐数据列表
+        {
+            "pages": 总页数,
+            "page": 当前页码,
+            "per_page": 每页大小,
+            "items": 推荐数据列表,
+            "total": 总数据条数}
+    """
+    try:
+        # 获取最新抓取时间
+        latest_crawl_at = get_platform_latest_crawl_at("少数派")
+
+        # 从数据库获取推荐数据，并根据order排序
+        sspai_recommendspots = Hotspot.query.filter_by(
+            platform=PLATFORM_CONFIG["少数派"]["id"],
+            section=PLATFORM_CONFIG["少数派"]["sections"]["推荐"],
+            crawl_at=latest_crawl_at,
+        ).order_by(Hotspot.order).paginate(page=page, per_page=page_size)
+
+        return {
+          "pages": sspai_recommendspots.pages,
+          "page": sspai_recommendspots.page,
+          "per_page": sspai_recommendspots.per_page,
+          "items": sspai_recommendspots.items,
+          "total": sspai_recommendspots.total,
+        }
+    except Exception as e:
+        print("从数据库中获取少数派推荐数据失败:", e)
+        print("详细错误信息:")
+        traceback.print_exc()
+        raise e
