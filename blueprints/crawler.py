@@ -199,7 +199,7 @@ def get_qqnews_hotquestion_page():
     result["items"] = hotspots
     return response_success(result)
 
-@crawler_bp.route("/sspai", methods=["GET"])
+@crawler_bp.route("/sspai/latest", methods=["GET"])
 def get_sspai_hotspot():
     """
     获取少数派最新数据
@@ -210,10 +210,10 @@ def get_sspai_hotspot():
     return response_success(result)
 
 
-@crawler_bp.route("/xfz", methods=["GET"])
+@crawler_bp.route("/xfz/hot", methods=["GET"])
 def get_xfz_hotspot():
     """
-    获取少数派最新数据
+    获取小饭桌的热点数据
     """
     # 调用服务层函数获取数据
     result = get_hot_xfz_hotspot_from_db()
