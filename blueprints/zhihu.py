@@ -18,7 +18,6 @@ def get_zhihu_hotspot():
     测试地址：http://127.0.0.1:5000/zhihu/hot
     """
     # 调用服务层函数获取数据
-    sleep(2)
     result = get_zhihu_hotspot_from_db()
     result = [hotspot.to_dict() for hotspot in result]
     return response_success(result)
