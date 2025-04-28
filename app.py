@@ -7,6 +7,7 @@ from blueprints.sspai import sspai_bp
 from blueprints.thepaper import thepaper_bp
 from blueprints.xfz import xfz_bp
 from blueprints.zhihu import zhihu_bp
+from blueprints.ithome import ithome_bp
 from blueprints.user import user_bp
 from models.hotspot import Hotspot
 from models.user import User
@@ -27,6 +28,7 @@ app.register_blueprint(sspai_bp)
 app.register_blueprint(thepaper_bp)
 app.register_blueprint(xfz_bp)
 app.register_blueprint(zhihu_bp)
+app.register_blueprint(ithome_bp)
 app.register_blueprint(user_bp)
 
 with app.app_context():

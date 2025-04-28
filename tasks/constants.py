@@ -48,4 +48,10 @@ PLATFORM_SCHEDULE = {
         "id": "xfz",
         "name": "抓取小饭桌数据",
     },
+        "IT之家": {
+        "func_path": "services.ithome.fetch_ithome_hotspot_to_db",
+        "interval": {"days": 1},
+        "id": "ithome",
+        "name": "抓取IT之家数据",
+    },
 }
