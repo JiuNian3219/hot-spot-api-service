@@ -38,7 +38,7 @@ PLATFORM_SCHEDULE = {
     },
     "少数派": {
         "func_path": "services.sspai.fetch_sspai_hotspot_to_db",
-        "interval": { "hours": 2},
+        "interval": {"hours": 2},
         "id": "sspai",
         "name": "抓取少数派数据",
     },
@@ -48,7 +48,7 @@ PLATFORM_SCHEDULE = {
         "id": "xfz",
         "name": "抓取小饭桌数据",
     },
-        "抖音热搜": {
+    "抖音热搜": {
         "func_path": "services.douyin.fetch_douyin_hotspot_to_db",
         "interval": {"minutes": 20},
         "id": "douyin",

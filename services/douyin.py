@@ -19,13 +19,13 @@ def fetch_douyin_hotspot_to_db(crawl_at) -> None:
     """
     try:
         # 获取抖音热榜数据
-        hot_questions = get_hot_search_from_douyin()
+        hot_searches = get_hot_search_from_douyin()
 
-        new_hot_questions = prepare_hotspot_data(hot_questions, "抖音热搜", "热榜", crawl_at)
+        new_hot_searches = prepare_hotspot_data(hot_searches, "抖音热搜", "热榜", crawl_at)
 
         # 批量插入数据到数据库
-        if new_hot_questions:
-            db.session.bulk_insert_mappings(Hotspot, new_hot_questions)
+        if new_hot_searches:
+            db.session.bulk_insert_mappings(Hotspot, new_hot_searches)
             db.session.commit()
 
         # 更新平台最新抓取时间
