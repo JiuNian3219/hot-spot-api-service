@@ -32,6 +32,7 @@ def get_hot_search_from_weibo():
     try:
       json_data = fetch_json_data(WEIBO_HOT_SEARCH_URL, REQUEST_HEADERS)
       # 置顶热搜
+      hot_gov_searches = []
       hot_gov_search = {}
       hot_gov_search_json = json_data["hotgov"]
       hot_gov_search["order"] = 0
@@ -40,6 +41,7 @@ def get_hot_search_from_weibo():
           f"{WEIBO_BASE_URL}/weibo?q={_process_text_hashtag(hot_gov_search_json['word'])}"
       )
       hot_gov_search["label"] = hot_gov_search_json["icon_desc"]
+      hot_gov_searches.append(hot_gov_search)
       # 热搜
       hot_searches = []
       hot_searches_json = json_data["realtime"]
@@ -55,7 +57,7 @@ def get_hot_search_from_weibo():
           hot_search_info["hot"] = item["num"]
           hot_search_info["label"] = item["label_name"]
           hot_searches.append(hot_search_info)
-      return hot_gov_search, hot_searches
+      return hot_gov_searches, hot_searches
     except Exception as e:
         print("微博热搜数据获取失败:", e)
         print("详细错误信息:")
