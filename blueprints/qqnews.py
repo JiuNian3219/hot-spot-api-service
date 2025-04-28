@@ -20,6 +20,8 @@ CORS(
 def get_qqnews_top():
     """
     获取腾讯新闻置顶数据
+
+    测试地址：http://127.0.0.1:5000/qqnews/top
     """
     # 调用服务层函数获取数据
     result = get_qqnews_top_from_db()
@@ -31,6 +33,8 @@ def get_qqnews_top():
 def get_qqnews_hotspot():
     """
     获取腾讯新闻热点数据
+
+    测试地址：http://127.0.0.1:5000/qqnews/hot
     """
     # 调用服务层函数获取数据
     result = get_qqnews_hotspot_from_db()
@@ -42,6 +46,8 @@ def get_qqnews_hotspot():
 def get_qqnews_hotquestion():
     """
     获取腾讯新闻热问数据
+
+    测试地址：http://127.0.0.1:5000/qqnews/hot-qa
     """
     # 调用服务层函数获取数据
     result = get_qqnews_hotquestion_from_db()
@@ -53,6 +59,8 @@ def get_qqnews_hotquestion():
 def get_qqnews_hotspot_page():
     """
     获取腾讯新闻热点分页数据
+
+    测试地址：http://127.0.0.1:5000/qqnews/hot/page?page=1&page_size=10
     """
     # 获取请求参数
     page = int(request.args.get("page", 1))
@@ -71,6 +79,8 @@ def get_qqnews_hotspot_page():
 def get_qqnews_hotquestion_page():
     """
     获取腾讯新闻热问分页数据
+
+    测试地址：http://127.0.0.1:5000/qqnews/hot-qa/page?page=1&page_size=10
     """
     # 获取请求参数
     page = int(request.args.get("page", 1))

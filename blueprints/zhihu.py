@@ -14,6 +14,8 @@ CORS(
 def get_zhihu_hotspot():
     """
     获取知乎热榜数据
+
+    测试地址：http://127.0.0.1:5000/zhihu/hot
     """
     # 调用服务层函数获取数据
     sleep(2)
@@ -26,6 +28,8 @@ def get_zhihu_hotspot():
 def get_zhihu_hotspot_page():
     """
     获取知乎热榜数据
+
+    测试地址：http://127.0.0.1:5000/zhihu/hot/page?page=1&page_size=10
     """
     # 获取请求参数
     page = int(request.args.get("page", 1))

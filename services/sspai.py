@@ -6,7 +6,7 @@ from services.platform_crawl_manager import (
     set_platform_latest_crawl_at,
 )
 from services.constants import PLATFORM_CONFIG
-from services.utils import extract_hotspot_db_fields
+from services.utils import prepare_hotspot_data, format_paginated_result
 from crawlers.sspai import get_latest_articles_from_sspai, get_recommended_articles_from_sspai
 
 
@@ -20,23 +20,12 @@ def fetch_sspai_hotspot_to_db(crawl_at) -> None:
     try:
         # 获取少数派热榜数据
         latest_articles = get_latest_articles_from_sspai()
+
         recommended_articles = get_recommended_articles_from_sspai()
-        new_latest_articles = []
-        # 遍历热榜数据，提取并存入数据库
-        for article in latest_articles:
-            data = extract_hotspot_db_fields(article)
-            data["platform"] = PLATFORM_CONFIG["少数派"]["id"]
-            data["section"] = PLATFORM_CONFIG["少数派"]["sections"]["最新"]
-            data["crawl_at"] = crawl_at
-            new_latest_articles.append(data)
+
+        new_latest_articles = prepare_hotspot_data(latest_articles, "少数派", "最新", crawl_at)
         
-        new_recommended_articles = []
-        for article in recommended_articles:
-            data = extract_hotspot_db_fields(article)
-            data["platform"] = PLATFORM_CONFIG["少数派"]["id"]
-            data["section"] = PLATFORM_CONFIG["少数派"]["sections"]["推荐"]
-            data["crawl_at"] = crawl_at
-            new_latest_articles.append(data)
+        new_recommended_articles = prepare_hotspot_data(recommended_articles, "少数派", "推荐", crawl_at)
 
         new_articles = [*new_latest_articles, *new_recommended_articles]
         # 批量插入数据到数据库
@@ -141,13 +130,8 @@ def get_latest_sspai_hotspot_from_db_page(page: int, page_size: int) -> list:
             crawl_at=latest_crawl_at,
         ).order_by(Hotspot.order).paginate(page=page, per_page=page_size)
 
-        return {
-          "pages": sspai_hotspots.pages,
-          "page": sspai_hotspots.page,
-          "per_page": sspai_hotspots.per_page,
-          "items": sspai_hotspots.items,
-          "total": sspai_hotspots.total,
-        }
+        return format_paginated_result(sspai_hotspots)
+
     except Exception as e:
         print("从数据库中获取少数派最新数据失败:", e)
         print("详细错误信息:")
@@ -175,19 +159,14 @@ def get_recommend_sspai_hotspot_from_db_page(page: int, page_size: int) -> list:
         latest_crawl_at = get_platform_latest_crawl_at("少数派")
 
         # 从数据库获取推荐数据，并根据order排序
-        sspai_recommendspots = Hotspot.query.filter_by(
+        sspai_hotspots = Hotspot.query.filter_by(
             platform=PLATFORM_CONFIG["少数派"]["id"],
             section=PLATFORM_CONFIG["少数派"]["sections"]["推荐"],
             crawl_at=latest_crawl_at,
         ).order_by(Hotspot.order).paginate(page=page, per_page=page_size)
 
-        return {
-          "pages": sspai_recommendspots.pages,
-          "page": sspai_recommendspots.page,
-          "per_page": sspai_recommendspots.per_page,
-          "items": sspai_recommendspots.items,
-          "total": sspai_recommendspots.total,
-        }
+        return format_paginated_result(sspai_hotspots)
+
     except Exception as e:
         print("从数据库中获取少数派推荐数据失败:", e)
         print("详细错误信息:")

@@ -6,7 +6,7 @@ from services.platform_crawl_manager import (
     set_platform_latest_crawl_at,
 )
 from services.constants import PLATFORM_CONFIG
-from services.utils import extract_hotspot_db_fields
+from services.utils import prepare_hotspot_data
 from crawlers.fxbaogao import get_reports_from_fxbaogao
 
 
@@ -21,30 +21,11 @@ def fetch_fxbaogao_hotspot_to_db(crawl_at) -> None:
         # 获取发现报告日榜数据
         daily_reports, weekly_reports, monthly_reports = get_reports_from_fxbaogao()
 
-        new_daily_reports = []
-        # 遍历日榜数据，提取并存入数据库
-        for report in daily_reports:
-            data = extract_hotspot_db_fields(report)
-            data["platform"] = PLATFORM_CONFIG["发现报告"]["id"]
-            data["section"] = PLATFORM_CONFIG["发现报告"]["sections"]["日榜"]
-            data["crawl_at"] = crawl_at
-            new_daily_reports.append(data)
+        new_daily_reports = prepare_hotspot_data(daily_reports, "发现报告", "日榜", crawl_at)
 
-        new_weekly_reports = []
-        for report in weekly_reports:
-            data = extract_hotspot_db_fields(report)
-            data["platform"] = PLATFORM_CONFIG["发现报告"]["id"]
-            data["section"] = PLATFORM_CONFIG["发现报告"]["sections"]["周榜"]
-            data["crawl_at"] = crawl_at
-            new_weekly_reports.append(data)
+        new_weekly_reports = prepare_hotspot_data(weekly_reports, "发现报告", "周榜", crawl_at)
 
-        new_monthly_reports = []
-        for report in monthly_reports:
-            data = extract_hotspot_db_fields(report)
-            data["platform"] = PLATFORM_CONFIG["发现报告"]["id"]
-            data["section"] = PLATFORM_CONFIG["发现报告"]["sections"]["月榜"]
-            data["crawl_at"] = crawl_at
-            new_weekly_reports.append(data)
+        new_monthly_reports = prepare_hotspot_data(monthly_reports, "发现报告", "月榜", crawl_at)
 
         new_reports = [*new_daily_reports, *new_weekly_reports, *new_monthly_reports]
         # 批量插入数据到数据库

@@ -19,6 +19,8 @@ CORS(
 def get_fxbaogao_hotspot_day():
     """
     获取发现报告日榜数据
+
+    测试地址：http://127.0.0.1:5000/fxbaogao/daily
     """
     # 调用服务层函数获取数据
     result = get_daily_fxbaogao_hotspot_from_db()
@@ -30,6 +32,8 @@ def get_fxbaogao_hotspot_day():
 def get_fxbaogao_hotspot_week():
     """
     获取发现报告周榜数据
+
+    测试地址：http://127.0.0.1:5000/fxbaogao/weekly
     """
     # 调用服务层函数获取数据
     result = get_weekly_fxbaogao_hotspot_from_db()
@@ -41,6 +45,8 @@ def get_fxbaogao_hotspot_week():
 def get_fxbaogao_hotspot_month():
     """
     获取发现报告月榜数据
+
+    测试地址：http://127.0.0.1:5000/fxbaogao/monthly
     """
     # 调用服务层函数获取数据
     result = get_monthly_fxbaogao_hotspot_from_db()

@@ -14,6 +14,8 @@ CORS(
 def get_dongchedi_hotspot():
     """
     获取懂车帝热搜数据
+
+    测试地址：http://127.0.0.1:5000/dongchedi/hot
     """
     # 调用服务层函数获取数据
     result = get_dongchedi_hotspot_from_db()

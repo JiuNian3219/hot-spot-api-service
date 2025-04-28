@@ -18,6 +18,8 @@ CORS(
 def get_thepaper_hotspot():
     """
     获取澎湃新闻热榜数据
+
+    测试地址：http://127.0.0.1:5000/thepaper/hot
     """
     # 调用服务层函数获取数据
     result = get_thepaper_hotspot_from_db()
@@ -29,6 +31,8 @@ def get_thepaper_hotspot():
 def get_thepaper_hotspot_page():
     """
     获取澎湃新闻热榜数据
+
+    测试地址：http://127.0.0.1:5000/thepaper/hot/page?page=1&page_size=10
     """
     # 获取请求参数
     page = int(request.args.get("page", 1))

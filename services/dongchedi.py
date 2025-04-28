@@ -6,7 +6,7 @@ from services.platform_crawl_manager import (
     set_platform_latest_crawl_at,
 )
 from services.constants import PLATFORM_CONFIG
-from services.utils import extract_hotspot_db_fields
+from services.utils import prepare_hotspot_data
 from crawlers.dongchedi import get_hot_search_from_dongchedi
 
 
@@ -21,14 +21,7 @@ def fetch_dongchedi_hotspot_to_db(crawl_at) -> None:
         # 获取懂车帝热榜数据
         hot_searches = get_hot_search_from_dongchedi()
 
-        new_hot_searches = []
-        # 遍历热榜数据，提取并存入数据库
-        for question in hot_searches:
-            data = extract_hotspot_db_fields(question)
-            data["platform"] = PLATFORM_CONFIG["懂车帝"]["id"]
-            data["section"] = PLATFORM_CONFIG["懂车帝"]["sections"]["热搜"]
-            data["crawl_at"] = crawl_at
-            new_hot_searches.append(data)
+        new_hot_searches = prepare_hotspot_data(hot_searches, "懂车帝", "热搜", crawl_at)
 
         # 批量插入数据到数据库
         if new_hot_searches:

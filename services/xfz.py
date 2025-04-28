@@ -6,7 +6,7 @@ from services.platform_crawl_manager import (
     set_platform_latest_crawl_at,
 )
 from services.constants import PLATFORM_CONFIG
-from services.utils import extract_hotspot_db_fields
+from services.utils import prepare_hotspot_data, format_paginated_result
 from crawlers.xfz import get_articles_from_xfz
 
 
@@ -19,31 +19,17 @@ def fetch_xfz_hotspot_to_db(crawl_at) -> None:
     """
     try:
         # 获取小饭桌热点数据
-        hot_reports = get_articles_from_xfz("hot")
-        latest_reports = get_articles_from_xfz("latest")
+        hot_articles = get_articles_from_xfz("hot")
+        latest_articles = get_articles_from_xfz("latest")
 
-        new_hot_questions = []
-        # 遍历热点数据，提取并存入数据库
-        for question in hot_reports:
-            data = extract_hotspot_db_fields(question)
-            data["platform"] = PLATFORM_CONFIG["小饭桌"]["id"]
-            data["section"] = PLATFORM_CONFIG["小饭桌"]["sections"]["热点"]
-            data["crawl_at"] = crawl_at
-            new_hot_questions.append(data)
+        new_hot_articles = prepare_hotspot_data(hot_articles, "小饭桌", "热点", crawl_at)
 
-        new_latest_questions = []
-        # 遍历热点数据，提取并存入数据库
-        for question in latest_reports:
-            data = extract_hotspot_db_fields(question)
-            data["platform"] = PLATFORM_CONFIG["小饭桌"]["id"]
-            data["section"] = PLATFORM_CONFIG["小饭桌"]["sections"]["最新资讯"]
-            data["crawl_at"] = crawl_at
-            new_latest_questions.append(data)
+        new_latest_articles = prepare_hotspot_data(latest_articles, "小饭桌", "最新资讯", crawl_at)
 
         # 批量插入数据到数据库
-        new_questions = [*new_hot_questions, *new_latest_questions]
-        if new_questions:
-            db.session.bulk_insert_mappings(Hotspot, new_questions)
+        new_articles = [*new_hot_articles, *new_latest_articles]
+        if new_articles:
+            db.session.bulk_insert_mappings(Hotspot, new_articles)
             db.session.commit()
 
         # 更新平台最新抓取时间
@@ -86,6 +72,7 @@ def get_hot_xfz_hotspot_from_db() -> list:
         print("详细错误信息:")
         traceback.print_exc()
         raise e
+
 def get_latest_xfz_hotspot_from_db() -> list:
     """从数据库获取小饭桌最新资讯数据
 
@@ -141,13 +128,8 @@ def get_xfz_hotspot_from_db_page(page: int, page_size: int) -> list:
             crawl_at=latest_crawl_at,
         ).order_by(Hotspot.order).paginate(page=page, per_page=page_size)
 
-        return {
-          "pages": xfz_hotspots.pages,
-          "page": xfz_hotspots.page,
-          "per_page": xfz_hotspots.per_page,
-          "items": xfz_hotspots.items,
-          "total": xfz_hotspots.total,
-        }
+        return format_paginated_result(xfz_hotspots)
+
     except Exception as e:
         print("从数据库中获取少数派最新数据失败:", e)
         print("详细错误信息:")
@@ -175,19 +157,13 @@ def get_latest_xfz_hotspot_from_db_page(page: int, page_size: int) -> list:
         latest_crawl_at = get_platform_latest_crawl_at("小饭桌")
 
         # 从数据库获取最新资讯数据，并根据order排序
-        xfz_newspots = Hotspot.query.filter_by(
+        xfz_hotspots = Hotspot.query.filter_by(
             platform=PLATFORM_CONFIG["小饭桌"]["id"],
             section=PLATFORM_CONFIG["小饭桌"]["sections"]["最新资讯"],
             crawl_at=latest_crawl_at,
         ).order_by(Hotspot.order).paginate(page=page, per_page=page_size)
 
-        return {
-          "pages": xfz_newspots.pages,
-          "page": xfz_newspots.page,
-          "per_page": xfz_newspots.per_page,
-          "items": xfz_newspots.items,
-          "total": xfz_newspots.total,
-        }
+        return format_paginated_result(xfz_hotspots)
     except Exception as e:
         print("从数据库中获取小饭桌最新资讯数据失败:", e)
         print("详细错误信息:")

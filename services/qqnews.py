@@ -6,7 +6,7 @@ from services.platform_crawl_manager import (
     set_platform_latest_crawl_at,
 )
 from services.constants import PLATFORM_CONFIG
-from services.utils import extract_hotspot_db_fields
+from services.utils import prepare_hotspot_data, format_paginated_result
 from crawlers.qqnews import get_hot_news_from_qqnews
 from crawlers.qqnews import get_hot_qa_from_qqnews
 
@@ -22,40 +22,19 @@ def fetch_qqnews_spot_to_db(crawl_at) -> None:
         # 获取腾讯新闻置顶，热点数据
         hot_gov_articles, hot_spot_list = get_hot_news_from_qqnews()
 
-        new_gov_articles = []
-        # 遍历置顶数据，提取并存入数据库
-        for article in hot_gov_articles:
-            data = extract_hotspot_db_fields(article)
-            data["platform"] = PLATFORM_CONFIG["腾讯新闻"]["id"]
-            data["section"] = PLATFORM_CONFIG["腾讯新闻"]["sections"]["置顶"]
-            data["crawl_at"] = crawl_at
-            new_gov_articles.append(data)
+        new_gov_articles = prepare_hotspot_data(hot_gov_articles, "腾讯新闻", "置顶", crawl_at)
         
         # 获取腾讯新闻热点数据
-        new_hot_spot_list = []
-        # 遍历热点数据，提取并存入数据库
-        for hotspot in hot_spot_list:
-            data = extract_hotspot_db_fields(hotspot)
-            data["platform"] = PLATFORM_CONFIG["腾讯新闻"]["id"]
-            data["section"] = PLATFORM_CONFIG["腾讯新闻"]["sections"]["热点"]
-            data["crawl_at"] = crawl_at
-            new_hot_spot_list.append(data)
+        new_hot_spot_list = prepare_hotspot_data(hot_spot_list, "腾讯新闻", "热点", crawl_at)
 
         # 获取腾讯新闻热问数据
         hot_search = get_hot_qa_from_qqnews()
 
-        new_hot_search = []
-        # 遍历热问数据，提取并存入数据库
-        for question in hot_search:
-            data = extract_hotspot_db_fields(question)
-            data["platform"] = PLATFORM_CONFIG["腾讯新闻"]["id"]
-            data["section"] = PLATFORM_CONFIG["腾讯新闻"]["sections"]["热问"]
-            data["crawl_at"] = crawl_at
-            new_hot_search.append(data)
+        new_hot_search = prepare_hotspot_data(hot_search, "腾讯新闻", "热问", crawl_at)
 
         # 批量插入数据到数据库
         new_hot = [*new_gov_articles, *new_hot_spot_list, *new_hot_search]
-        if new_gov_articles or new_hot_spot_list or new_hot_search:
+        if new_hot:
             db.session.bulk_insert_mappings(Hotspot, new_hot)
             db.session.commit()
 
@@ -183,13 +162,8 @@ def get_qqnews_hotspot_from_db_page(page: int, page_size: int) -> list:
             crawl_at=latest_crawl_at,
         ).order_by(Hotspot.order).paginate(page=page, per_page=page_size)
 
-        return {
-          "pages": qqnews_hotspots.pages,
-          "page": qqnews_hotspots.page,
-          "per_page": qqnews_hotspots.per_page,
-          "items": qqnews_hotspots.items,
-          "total": qqnews_hotspots.total,
-        }
+        return format_paginated_result(qqnews_hotspots)
+
     except Exception as e:
         print("从数据库中获取腾讯新闻热点数据失败:", e)
         print("详细错误信息:")
@@ -223,13 +197,7 @@ def get_qqnews_hotquestion_from_db_page(page: int, page_size: int) -> list:
             crawl_at=latest_crawl_at,
         ).order_by(Hotspot.order).paginate(page=page, per_page=page_size)
 
-        return {
-          "pages": qqnews_hotspots.pages,
-          "page": qqnews_hotspots.page,
-          "per_page": qqnews_hotspots.per_page,
-          "items": qqnews_hotspots.items,
-          "total": qqnews_hotspots.total,
-        }
+        return format_paginated_result(qqnews_hotspots)
     except Exception as e:
         print("从数据库中获取知乎热榜数据失败:", e)
         print("详细错误信息:")

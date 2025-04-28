@@ -6,7 +6,7 @@ from services.platform_crawl_manager import (
     set_platform_latest_crawl_at,
 )
 from services.constants import PLATFORM_CONFIG
-from services.utils import extract_hotspot_db_fields
+from services.utils import format_paginated_result, prepare_hotspot_data
 from crawlers.thepaper import get_articles_from_thepaper
 
 
@@ -19,20 +19,13 @@ def fetch_thepaper_hotspot_to_db(crawl_at) -> None:
     """
     try:
         # 获取澎湃新闻热榜数据
-        hot_questions = get_articles_from_thepaper()
+        hot_articles = get_articles_from_thepaper()
 
-        new_hot_questions = []
-        # 遍历热榜数据，提取并存入数据库
-        for question in hot_questions:
-            data = extract_hotspot_db_fields(question)
-            data["platform"] = PLATFORM_CONFIG["澎湃新闻"]["id"]
-            data["section"] = PLATFORM_CONFIG["澎湃新闻"]["sections"]["热榜"]
-            data["crawl_at"] = crawl_at
-            new_hot_questions.append(data)
+        new_hot_articles = prepare_hotspot_data(hot_articles, "澎湃新闻", "热榜", crawl_at)
 
         # 批量插入数据到数据库
-        if new_hot_questions:
-            db.session.bulk_insert_mappings(Hotspot, new_hot_questions)
+        if new_hot_articles:
+            db.session.bulk_insert_mappings(Hotspot, new_hot_articles)
             db.session.commit()
 
         # 更新平台最新抓取时间
@@ -103,13 +96,7 @@ def get_thepaper_hotspot_from_db_page(page: int, page_size: int) -> list:
             crawl_at=latest_crawl_at,
         ).order_by(Hotspot.order).paginate(page=page, per_page=page_size)
 
-        return {
-          "pages": thepaper_hotspots.pages,
-          "page": thepaper_hotspots.page,
-          "per_page": thepaper_hotspots.per_page,
-          "items": thepaper_hotspots.items,
-          "total": thepaper_hotspots.total,
-        }
+        return format_paginated_result(thepaper_hotspots)
     except Exception as e:
         print("从数据库中获取澎湃新闻热榜数据失败:", e)
         print("详细错误信息:")

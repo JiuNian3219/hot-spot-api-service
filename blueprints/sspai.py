@@ -19,6 +19,8 @@ CORS(
 def get_sspai_hotspot():
     """
     获取少数派最新数据
+
+    测试地址：http://127.0.0.1:5000/sspai/latest
     """
     # 调用服务层函数获取数据
     result = get_latest_sspai_hotspot_from_db()
@@ -29,6 +31,8 @@ def get_sspai_hotspot():
 def get_recommend_sspai_hotspot():
     """
     获取少数派推荐数据
+
+    测试地址：http://127.0.0.1:5000/sspai/recommend
     """
     # 调用服务层函数获取数据
     result = get_recommend_sspai_hotspot_from_db()
@@ -39,6 +43,8 @@ def get_recommend_sspai_hotspot():
 def get_sspai_hotspot_page():
     """
     获取少数派最新分页数据
+
+    测试地址：http://127.0.0.1:5000/sspai/latest/page?page=1&page_size=10
     """
     # 获取请求参数
     page = int(request.args.get("page", 1))
@@ -56,6 +62,8 @@ def get_sspai_hotspot_page():
 def get_recommend_sspai_hotspot_page():
     """
     获取少数派推荐分页数据
+
+    测试地址：http://127.0.0.1:5000/sspai/recommend/page?page=1&page_size=10
     """
     # 获取请求参数
     page = int(request.args.get("page", 1))
