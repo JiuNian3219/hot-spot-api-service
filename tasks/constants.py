@@ -48,4 +48,10 @@ PLATFORM_SCHEDULE = {
         "id": "xfz",
         "name": "抓取小饭桌数据",
     },
+        "抖音热搜": {
+        "func_path": "services.douyin.fetch_douyin_hotspot_to_db",
+        "interval": {"minutes": 20},
+        "id": "douyin",
+        "name": "抓取抖音热榜",
+    },
 }
