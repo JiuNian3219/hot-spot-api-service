@@ -11,7 +11,7 @@ from crawlers.weibo import get_hot_search_from_weibo
 
 
 def fetch_weibo_hotspot_to_db(crawl_at) -> None:
-    """抓取腾讯微博置顶，热搜数据并存入数据库
+    """抓取微博置顶，热搜数据并存入数据库
 
     Parameters:
       crawl_at: 时间戳，用于记录抓取时间
@@ -19,14 +19,14 @@ def fetch_weibo_hotspot_to_db(crawl_at) -> None:
     """
     try:
         # 获取微博置顶，热搜数据
-        hot_gov_search, hot_spot_list = get_hot_search_from_weibo()
-        new_gov_search = prepare_hotspot_data(hot_gov_search, "微博", "置顶", crawl_at)
+        hot_gov_top, hot_spot_list = get_hot_search_from_weibo()
+        new_gov_top = prepare_hotspot_data(hot_gov_top, "微博", "置顶", crawl_at)
         
         # 获取微博热搜数据
         new_hot_spot_list = prepare_hotspot_data(hot_spot_list, "微博", "热搜", crawl_at)
 
         # 批量插入数据到数据库
-        new_hot = [*new_gov_search, *new_hot_spot_list]
+        new_hot = [*new_gov_top, *new_hot_spot_list]
         if new_hot:
             db.session.bulk_insert_mappings(Hotspot, new_hot)
             db.session.commit()
@@ -79,13 +79,13 @@ def get_weibo_hotspot_from_db() -> list:
       crawl_at: 时间戳，用于记录抓取时间
 
     Returns:
-      热榜数据列表
+      热搜数据列表
     """
     try:
         # 获取最新抓取时间
         latest_crawl_at = get_platform_latest_crawl_at("微博")
 
-        # 从数据库获取数据
+        # 从数据库获取热搜数据
         weibo_hotspots = Hotspot.query.filter_by(
             platform=PLATFORM_CONFIG["微博"]["id"],
             section=PLATFORM_CONFIG["微博"]["sections"]["热搜"],

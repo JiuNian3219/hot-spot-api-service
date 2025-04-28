@@ -69,7 +69,7 @@ def get_daily_fxbaogao_hotspot_from_db() -> list:
         return fxbaogao_hotspots
 
     except Exception as e:
-        print("从数据库中获取发现报告周榜数据失败:", e)
+        print("从数据库中获取发现报告日榜数据失败:", e)
         print("详细错误信息:")
         traceback.print_exc()
         raise e

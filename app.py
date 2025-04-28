@@ -7,7 +7,9 @@ from blueprints.sspai import sspai_bp
 from blueprints.thepaper import thepaper_bp
 from blueprints.xfz import xfz_bp
 from blueprints.zhihu import zhihu_bp
+from blueprints.douyin import douyin_bp
 from blueprints.user import user_bp
+from blueprints.weibo import weibo_bp
 from models.hotspot import Hotspot
 from models.user import User
 from tasks.scheduler import init_scheduler
@@ -27,8 +29,9 @@ app.register_blueprint(sspai_bp)
 app.register_blueprint(thepaper_bp)
 app.register_blueprint(xfz_bp)
 app.register_blueprint(zhihu_bp)
+app.register_blueprint(douyin_bp)
 app.register_blueprint(user_bp)
-
+app.register_blueprint(weibo_bp)
 with app.app_context():
     # 创建数据库表
     db.create_all()
