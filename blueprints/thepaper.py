@@ -11,7 +11,7 @@ from blueprints.utils import response_error, response_success, is_page_out_of_bo
 thepaper_bp = Blueprint("thepaper", __name__, url_prefix="/thepaper")
 
 CORS(
-    thepaper_bp, resources={r"/*": {"origins": ["http://localhost"], "methods": ["GET"]}}
+    thepaper_bp, resources={r"/*": {"origins": ["http://localhost:*"], "methods": ["GET"]}}
 )
 
 @thepaper_bp.route("/hot", methods=["GET"])

@@ -12,7 +12,7 @@ from blueprints.utils import response_error, response_success, is_page_out_of_bo
 sspai_bp = Blueprint("sspai", __name__, url_prefix="/sspai")
 
 CORS(
-    sspai_bp, resources={r"/*": {"origins": ["http://localhost"], "methods": ["GET"]}}
+    sspai_bp, resources={r"/*": {"origins": ["http://localhost:*"], "methods": ["GET"]}}
 )
 
 @sspai_bp.route("/latest", methods=["GET"])

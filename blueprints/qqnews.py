@@ -13,7 +13,7 @@ from blueprints.utils import response_error, response_success, is_page_out_of_bo
 qqnews_bp = Blueprint("qqnews", __name__, url_prefix="/qqnews")
 
 CORS(
-    qqnews_bp, resources={r"/*": {"origins": ["http://localhost"], "methods": ["GET"]}}
+    qqnews_bp, resources={r"/*": {"origins": ["http://localhost:*"], "methods": ["GET"]}}
 )
 
 @qqnews_bp.route("/top", methods=["GET"])

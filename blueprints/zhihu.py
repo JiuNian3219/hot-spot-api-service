@@ -1,12 +1,13 @@
 from flask import Blueprint, request
 from flask_cors import CORS
+from time import sleep
 from services.zhihu import get_zhihu_hotspot_from_db, get_zhihu_hotspot_from_db_page
 from blueprints.utils import response_error, response_success, is_page_out_of_bounds
 
 zhihu_bp = Blueprint("zhihu", __name__, url_prefix="/zhihu")
 
 CORS(
-    zhihu_bp, resources={r"/*": {"origins": ["http://localhost"], "methods": ["GET"]}}
+    zhihu_bp, resources={r"/*": {"origins": ["http://localhost:*"], "methods": ["GET"]}}
 )
 
 @zhihu_bp.route("/hot", methods=["GET"])
@@ -15,6 +16,7 @@ def get_zhihu_hotspot():
     获取知乎热榜数据
     """
     # 调用服务层函数获取数据
+    sleep(2)
     result = get_zhihu_hotspot_from_db()
     result = [hotspot.to_dict() for hotspot in result]
     return response_success(result)
