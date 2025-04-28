@@ -6,7 +6,7 @@ from services.platform_crawl_manager import (
     set_platform_latest_crawl_at,
 )
 from services.constants import PLATFORM_CONFIG
-from services.utils import extract_hotspot_db_fields
+from services.utils import format_paginated_result, prepare_hotspot_data
 from crawlers.zhihu import get_articles_from_zhihu
 
 
@@ -21,14 +21,7 @@ def fetch_zhihu_hotspot_to_db(crawl_at) -> None:
         # 获取知乎热榜数据
         hot_questions = get_articles_from_zhihu()
 
-        new_hot_questions = []
-        # 遍历热榜数据，提取并存入数据库
-        for question in hot_questions:
-            data = extract_hotspot_db_fields(question)
-            data["platform"] = PLATFORM_CONFIG["知乎"]["id"]
-            data["section"] = PLATFORM_CONFIG["知乎"]["sections"]["热榜"]
-            data["crawl_at"] = crawl_at
-            new_hot_questions.append(data)
+        new_hot_questions = prepare_hotspot_data(hot_questions, "知乎", "热榜", crawl_at)
 
         # 批量插入数据到数据库
         if new_hot_questions:
@@ -103,13 +96,8 @@ def get_zhihu_hotspot_from_db_page(page: int, page_size: int) -> list:
             crawl_at=latest_crawl_at,
         ).order_by(Hotspot.order).paginate(page=page, per_page=page_size)
 
-        return {
-          "pages": zhihu_hotspots.pages,
-          "page": zhihu_hotspots.page,
-          "per_page": zhihu_hotspots.per_page,
-          "items": zhihu_hotspots.items,
-          "total": zhihu_hotspots.total,
-        }
+        return format_paginated_result(zhihu_hotspots)
+        
     except Exception as e:
         print("从数据库中获取知乎热榜数据失败:", e)
         print("详细错误信息:")

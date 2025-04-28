@@ -7,6 +7,7 @@ def get_reports_from_fxbaogao():
     """从发现报告网页中提取报告数据
 
     Returns:
+        日榜，周榜，月榜
         报告数据列表，每个报告包含序号、标题、链接、时间和作者、以及作者链接
 
     """
@@ -16,9 +17,10 @@ def get_reports_from_fxbaogao():
         reports = []
         report_elements = soup.select('.ant-card-body .style_report__ZfacW .text-ellipsis.style_rCard__1t1MC')
         
+        report_num = len(report_elements) // 3
         for index, element in enumerate(report_elements):
             report_info = {}
-            report_info['order'] = index + 1
+            report_info['order'] = (index % report_num) + 1
             link = element.select_one('a')
             
             if not link:
@@ -44,8 +46,15 @@ def get_reports_from_fxbaogao():
                     report_info['authors'].append(new_author)
                     
             reports.append(report_info)
+
+        # 日榜
+        daily_reports = reports[:report_num]
+        # 周榜
+        weekly_reports = reports[report_num:report_num * 2]
+        # 月榜
+        monthly_reports = reports[report_num * 2:report_num * 3]
         
-        return reports
+        return daily_reports, weekly_reports, monthly_reports
     except Exception as e:
         print("发现报告热榜数据获取失败:", e)
         print("详细错误信息:")

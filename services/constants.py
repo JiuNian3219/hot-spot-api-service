@@ -47,9 +47,10 @@ PLATFORM_CONFIG = {
         "id": "ithome",
         "sections": {
             "最新": "latest",
-            "日榜": "day",
-            "周榜": "week",
-            "月榜": "month",
+            "热评榜": "hot",
+            "日榜": "daily",
+            "周榜": "weekly",
+            "月榜": "monthly",
         }
     },
     "澎湃新闻": {
@@ -76,9 +77,9 @@ PLATFORM_CONFIG = {
     "发现报告": {
         "id": "fxbaogao",
         "sections": {
-            "日榜": "day",
-            "周榜": "week",
-            "月榜": "month",
+            "日榜": "daily",
+            "周榜": "weekly",
+            "月榜": "monthly",
         }
     },
     "懂车帝": {

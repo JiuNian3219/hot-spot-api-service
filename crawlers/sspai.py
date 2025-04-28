@@ -81,7 +81,7 @@ def _get_articles_from_sspai(section):
     """
     try:
         section_info = {
-            "hot": {
+            "latest": {
                 "url": SSPAI_HOT_ARTICLES_API,
                 "params": {
                     "limit": 10,
@@ -90,7 +90,7 @@ def _get_articles_from_sspai(section):
                     "tag": "热门文章",
                     "released": False,
                 },
-                "error": "获取少数派热门文章失败",
+                "error": "获取少数派最新文章失败",
             },
             "recommended": {
                 "url": SSPAI_RECOMMENDED_ARTICLES_API,
@@ -120,19 +120,19 @@ def _get_articles_from_sspai(section):
             sleep(1)
         return articles
     except Exception as e:
-        print(f"{config["error"]}: {e}")
+        print(f"{config['error']}: {e}")
         print("详细错误信息:")
         traceback.print_exc()
         raise
 
 
-def get_hot_articles_from_sspai():
+def get_latest_articles_from_sspai():
     """从少数派获取热门文章数据
 
     Returns:
         热门文章数据列表，每个文章包含序号、标题、链接和热度、标签和图片链接信息
     """
-    return _get_articles_from_sspai("hot")
+    return _get_articles_from_sspai("latest")
 
 
 def get_recommended_articles_from_sspai():
