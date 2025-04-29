@@ -8,6 +8,7 @@ from blueprints.thepaper import thepaper_bp
 from blueprints.xfz import xfz_bp
 from blueprints.zhihu import zhihu_bp
 from blueprints.douyin import douyin_bp
+from blueprints.ithome import ithome_bp
 from blueprints.user import user_bp
 from blueprints.weibo import weibo_bp
 from models.hotspot import Hotspot
@@ -30,6 +31,7 @@ app.register_blueprint(thepaper_bp)
 app.register_blueprint(xfz_bp)
 app.register_blueprint(zhihu_bp)
 app.register_blueprint(douyin_bp)
+app.register_blueprint(ithome_bp)
 app.register_blueprint(user_bp)
 app.register_blueprint(weibo_bp)
 with app.app_context():

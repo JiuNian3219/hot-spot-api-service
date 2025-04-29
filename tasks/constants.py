@@ -60,4 +60,10 @@ PLATFORM_SCHEDULE = {
         "id": "douyin",
         "name": "抓取抖音热榜",
     },
+    "IT之家": {
+        "func_path": "services.ithome.fetch_ithome_hotspot_to_db",
+        "interval": {"days": 1},
+        "id": "ithome",
+        "name": "抓取IT之家数据",
+    },
 }
