@@ -32,7 +32,7 @@ PLATFORM_CONFIG = {
         }
     },
     "百度贴吧": {
-        "id": "tieba",
+        "id": "baidutieba",
         "sections": {
             "热议榜": "hot",
         }
