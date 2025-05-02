@@ -1,9 +1,13 @@
 from datetime import datetime, timedelta
-from crawlers.utils import fetch_webpage
 from bs4 import BeautifulSoup
 from time import sleep
 import re
 import traceback
+from selenium import webdriver
+from selenium.webdriver.chrome.service import Service
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support import expected_conditions as EC
 from crawlers.constants import (
     KR_BASE_URL,
     KR_BOOKMARK_ARTICLES_BASE_URL,
@@ -11,8 +15,81 @@ from crawlers.constants import (
     KR_NEW_FLASH_URL,
     KR_WEB_NEWS_URL,
     KR_ZONGHE_ARTICLES_BASE_URL,
-    REQUEST_HEADERS,
+    CHROME_DRIVER_PATH
 )
+
+def _fetch_webpage_by_selenium(url):
+    option = webdriver.ChromeOptions()
+    # 启用无头模式，隐藏浏览器窗口
+    option.add_argument("--headless")
+    # 安全性设置
+    option.add_argument("--no-sandbox")
+    # 解决内存不足问题
+    option.add_argument("--disable-dev-shm-usage")
+    # 禁用GPU加速
+    option.add_argument("--disable-gpu")
+
+    # 设置用户代理
+    option.add_argument(
+        "user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36"
+    )
+
+    # 禁用webdriver标志，提高反爬能力
+    option.add_experimental_option("excludeSwitches", ["enable-automation"])
+    option.add_experimental_option("useAutomationExtension", False)
+
+    service = Service(CHROME_DRIVER_PATH)
+    browser = webdriver.Chrome(service=service, options=option)
+
+    try:
+        browser.get(url)
+
+        # 等待页面加载，最多等待20秒，直到出现一个img.scaleBig元素出现
+        WebDriverWait(browser, 20).until(
+            EC.presence_of_element_located((By.CSS_SELECTOR, "img.scaleBig"))
+        )
+
+        # 持续滚动直到找到至少40个img.scaleBig元素，或者达到最大滚动次数
+        # 最大滚动次数
+        max_scroll_attempts = 10
+        # 目标元素数量
+        target_elements_count = 40
+        current_attempt = 0
+
+        # 分段滚动策略
+        while current_attempt < max_scroll_attempts:
+            # 当前页面高度
+            total_height = browser.execute_script("return document.body.scrollHeight")
+
+            # 分段滚动到页面底部
+            for step in range(1, 4):
+                # 计算目标滚动位置 (按百分比滚动)
+                target_position = (total_height * step) // 3
+                browser.execute_script(f"window.scrollTo(0, {target_position});")
+                sleep(1.5)
+
+                # 检查元素个数
+                current_count = len(
+                    browser.find_elements(By.CSS_SELECTOR, "img.scaleBig")
+                )
+
+                if current_count >= target_elements_count:
+                    return browser.page_source
+
+            # 检测页面高度是否变化以确定是否到达底部
+            new_height = browser.execute_script("return document.body.scrollHeight")
+            if new_height == total_height:
+                break
+
+            current_attempt += 1
+
+        return browser.page_source
+    except Exception as e:
+        print("获取页面失败:", e)
+        print("详细错误信息:")
+        traceback.print_exc()
+    finally:
+        browser.quit()
 
 def _process_created_at(time_str:str):
     """处理热搜日期，将其转换为正确时间格式
@@ -148,7 +225,7 @@ def _get_ranked_articles_from_36kr(rank_type):
     try:
         date_string = datetime.now().strftime("%Y-%m-%d")
         first_page_url = f"{config['base_url']}{date_string}/1"
-        webpage = fetch_webpage(first_page_url, REQUEST_HEADERS, "utf-8")
+        webpage = _fetch_webpage_by_selenium(first_page_url)
         soup = BeautifulSoup(webpage, "html.parser")
 
         articles = []
@@ -158,7 +235,7 @@ def _get_ranked_articles_from_36kr(rank_type):
         for page_num in range(1, page_count + 1):
             if page_num > 1:
                 page_url = f"{config['base_url']}{date_string}/{page_num}"
-                webpage = fetch_webpage(page_url, REQUEST_HEADERS, "utf-8")
+                webpage = _fetch_webpage_by_selenium(page_url)
                 soup = BeautifulSoup(webpage, "html.parser")
 
             article_elements = soup.select(".kr-shadow-content")
@@ -188,7 +265,7 @@ def get_web_news_from_36kr():
         最新资讯榜列表，每个最新资讯包含类型、类型链接、标题、链接、图片链接、前言、主题、主题链接、作者、作者链接、时间
     """
     try:
-        webpage = fetch_webpage(KR_WEB_NEWS_URL, REQUEST_HEADERS, "utf-8")
+        webpage = _fetch_webpage_by_selenium(KR_WEB_NEWS_URL)
         soup = BeautifulSoup(webpage, "html.parser")
         web_news = []
         web_news_elements = soup.select(".information-flow-item")
@@ -211,7 +288,7 @@ def get_new_flash_from_36kr():
         快讯数据列表，每个快讯包含标题、链接、时间、内容、原文链接
     """
     try:
-        webpage = fetch_webpage(KR_NEW_FLASH_URL, REQUEST_HEADERS)
+        webpage = _fetch_webpage_by_selenium(KR_NEW_FLASH_URL)
         soup = BeautifulSoup(webpage, "html.parser")
         new_flashes = []
         new_flashes_elements = soup.select(".flow-item")
