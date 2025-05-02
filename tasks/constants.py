@@ -66,4 +66,16 @@ PLATFORM_SCHEDULE = {
         "id": "ithome",
         "name": "抓取IT之家数据",
     },
+     "百度贴吧": {
+        "func_path": "services.baidutieba.fetch_baidutieba_hotspot_to_db",
+        "interval": {"minutes": 20},
+        "id": "baidutieba",
+        "name": "抓取百度贴吧热议榜",
+    },
+    "36氪": {
+        "func_path": "services.kr36.fetch_kr36_hotspot_to_db",
+        "interval": {"minutes": 20},
+        "id": "kr36",
+        "name": "抓取36氪数据",
+    },
 }

@@ -11,6 +11,8 @@ from blueprints.douyin import douyin_bp
 from blueprints.ithome import ithome_bp
 from blueprints.user import user_bp
 from blueprints.weibo import weibo_bp
+from blueprints.baidutieba import baidutieba_bp
+from blueprints.kr36 import kr36_bp
 from models.hotspot import Hotspot
 from models.user import User
 from tasks.scheduler import init_scheduler
@@ -34,6 +36,8 @@ app.register_blueprint(douyin_bp)
 app.register_blueprint(ithome_bp)
 app.register_blueprint(user_bp)
 app.register_blueprint(weibo_bp)
+app.register_blueprint(baidutieba_bp)
+app.register_blueprint(kr36_bp)
 with app.app_context():
     # 创建数据库表
     db.create_all()
