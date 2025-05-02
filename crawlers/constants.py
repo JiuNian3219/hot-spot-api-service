@@ -79,3 +79,6 @@ XFZ_HOT_REPORTS_URL = 'https://www.xfz.cn/api/website/articles/?p=1&n=20&type=�
 ITHOME_BASE_URL = "https://www.ithome.com/"
 ITHOME_NEW_ARTICLES_URL = "https://m.ithome.com/"
 ITHOME_HOT_ARTICLES_URL = "https://m.ithome.com/rankm/"
+
+# chrome驱动路径
+CHROME_DRIVER_PATH = "./chromedriver-win64/chromedriver.exe"
