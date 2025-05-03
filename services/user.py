@@ -1,6 +1,6 @@
 from extensions import db
 import traceback
-from models import User
+from models.user import User
 
 def is_user_exists(email:str) -> bool:
     """通过邮箱判断用户是否存在

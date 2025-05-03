@@ -2,14 +2,14 @@
 
 # MySql数据库配置
 USERNAME = "root" # 数据库登录用户名
-PASSWORD = "zlhznb066" # 数据库登录密码
+PASSWORD = "123456" # 数据库登录密码
 HOST = "localhost" # 数据库服务器地址，若为远程服务器填写对应的IP地址，这里是示例地址
 PORT = "3306" # 数据库连接端口号，MySQL默认常用端口是3306
 DATABASE = "hot_spot" # 要访问的数据库名称
 
 # 创建统一资源标识符（URI），用于指定数据库连接的详细信息
 # SQLALCHEMY_DATABASE_URI的格式为：数据库类型 + 驱动://{登录名}:{密码}@{IP地址}:{端口号}/{数据库名}?charset={编码格式}
-DB_URI = f'mysql+pymysql://{USERNAME}:{PASSWORD}@{HOST}:{PORT}/{DATABASE}?charset=utf8'
+DB_URI = f'mysql+pymysql://{USERNAME}:{PASSWORD}@{HOST}:{PORT}/{DATABASE}?charset=utf8mb4'
 
 # SQLALCHEMY_DATABASE_URI配置项，设置数据库的连接URI，让SQLAlchemy知道如何连接数据库
 SQLALCHEMY_DATABASE_URI = DB_URI
