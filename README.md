@@ -64,6 +64,16 @@ CREATE DATABASE IF NOT EXISTS hot_spot DEFAULT CHARSET utf8mb4 COLLATE utf8mb4_g
 ```
 REDIS端口默认为`6379`，图片中为`63799`，请根据实际情况修改
 
+### 邮箱服务配置
+创建.env文件，配置邮箱服务
+
+```bash
+EMAIL_SMTP_SERVER= # 邮箱服务器地址 qq邮箱为smtp.qq.com 
+EMAIL_SMTP_PORT= # 邮箱服务器端口 qq邮箱为465
+EMAIL_SENDER= # 发送邮箱地址
+EMAIL_PASSWORD= # 发送邮箱的授权码
+```
+
 ### 启动服务
 ```bash
 python app.py

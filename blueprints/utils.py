@@ -1,4 +1,6 @@
 from flask import jsonify
+import secrets
+
 def response_success(data):
     """成功响应格式化函数
 
@@ -35,3 +37,14 @@ def is_page_out_of_bounds(page: int, page_size: int) -> bool:
     if page < 1 or page_size < 1:
         return True
     return False
+
+def generate_verification_code(length=4) -> str:
+    """生成指定长度的随机数字验证码
+    
+    Parameters:
+        length: 验证码长度，默认为4位
+        
+    Returns:
+        str: 生成的数字验证码
+    """
+    return ''.join(secrets.choice('0123456789') for _ in range(length))
