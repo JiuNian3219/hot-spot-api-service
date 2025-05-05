@@ -1,6 +1,7 @@
-from extensions import db
 import traceback
+from extensions import db
 from models.user import User
+from extensions import redis_store
 
 def is_user_exists(email:str) -> bool:
     """通过邮箱判断用户是否存在

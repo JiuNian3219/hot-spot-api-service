@@ -28,7 +28,7 @@ JSON_SORT_KEYS = False
 
 # REDIS配置
 REDIS_HOST = "localhost" # Redis服务器地址
-REDIS_PORT = 6379 # Redis一般默认端口是6379
+REDIS_PORT = 63799 # Redis一般默认端口是6379
 REDIS_DB = 0
 REDIS_PASSWORD = None
 REDIS_DECODE_RESPONSES = True # 是否解码响应，默认为True，表示解码为字符串

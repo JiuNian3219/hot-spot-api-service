@@ -10,7 +10,7 @@ class User(db.Model):
     email = db.Column(db.String(255), nullable=False, unique=True, index=True)
     # 订阅的热点列表，JSON格式，{subscribed_hotspots: []}
     subscribed_hotspots = db.Column(
-        db.JSON, default={"subscribed_hotspots": []}, nullable=False
+        db.JSON, default=[], nullable=False
     )
     # 配置项
     config = db.Column(db.JSON, default={}, nullable=False)

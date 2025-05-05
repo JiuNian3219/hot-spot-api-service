@@ -1,3 +1,5 @@
+import os
+from dotenv import load_dotenv
 from flask import Flask
 from extensions import db, redis_store
 from blueprints.dongchedi import dongchedi_bp
@@ -17,7 +19,12 @@ from models.hotspot import Hotspot
 from models.user import User
 from tasks.scheduler import init_scheduler
 
+# 加载环境变量
+load_dotenv()
+
 app=Flask(__name__)
+
+app.secret_key = os.getenv("SECRET_KEY")
 
 # 配置数据库连接信息
 app.config.from_object('config')
@@ -45,5 +52,11 @@ with app.app_context():
 # 初始化定时任务
 init_scheduler(app)
 
+@app.errorhandler(Exception)
+def handle_exception(e):
+    """全局异常处理"""
+    return {"msg": "服务器错误", "success": False, "data": None}, 500
+
 if __name__=='__main__':
+    app.debug = True  # 开启调试模式
     app.run()
