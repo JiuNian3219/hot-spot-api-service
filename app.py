@@ -58,5 +58,5 @@ def handle_exception(e):
     return {"msg": "服务器错误", "success": False, "data": None}, 500
 
 if __name__=='__main__':
-    app.debug = True  # 开启调试模式
+    # app.debug = True  # 开启调试模式
     app.run()

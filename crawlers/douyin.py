@@ -35,7 +35,7 @@ def get_hot_search_from_douyin():
             hot_search_info["url"] = f"{DOUYIN_BASE_URL}/hot/{item['sentence_id']}"
             hot_search_info["hot"] = item["hot_value"]
             hot_search_info["label"] = _process_douyin_label(item["label"])
-            hot_search_info["photo_url"] = item["word_cover"]["url_list"][0]
+            hot_search_info["photo_url"] = item["word_cover"]["url_list"][0] if item["word_cover"]["url_list"] else ""
             hot_searches.append(hot_search_info)
 
         return hot_searches
