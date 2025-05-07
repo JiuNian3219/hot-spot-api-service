@@ -32,7 +32,7 @@ def _process_time_string(time_string):
     return time_string
 
 
-def extract_article_info(article_element, order):
+def _extract_article_info(article_element, order):
     """从文章元素中提取文章信息
 
     Parameters:
@@ -81,7 +81,7 @@ def get_hot_articles_from_ithome():
       article_elements = soup.select(".rank-box .placeholder.one-img-plc a")
       article_num = len(article_elements) // 4
       for index, element in enumerate(article_elements):
-          article_info = extract_article_info(element, index % article_num + 1)
+          article_info = _extract_article_info(element, index % article_num + 1)
           articles.append(article_info)
       # 日榜
       daily_articles = articles[:article_num]
@@ -117,7 +117,7 @@ def get_new_articles_from_ithome():
           ad = element.select_one(".plc-footer .tip")
           if ad and "广告" in ad.text:
               continue
-          article_info = extract_article_info(element, index)
+          article_info = _extract_article_info(element, index)
           new_articles.append(article_info)
 
       return new_articles

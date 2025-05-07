@@ -5,14 +5,7 @@ REQUEST_HEADERS = {
 
 # 知乎热榜爬虫常量
 ZHIHU_BASE_URL = "https://www.zhihu.com"
-ZHIHU_HOT_API = "https://www.zhihu.com/api/v3/feed/topstory/hot-lists/total?limit=50&desktop=true"
-ZHIHU_REQUEST_HEADERS = {
-    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-    "accept": "application/json, text/plain, */*",
-    "accept-language": "zh-CN,zh;q=0.9",
-    "origin": "https://www.zhihu.com",
-    "referer": "https://www.zhihu.com/hot"
-}
+ZHIHU_HOT_API = "https://tophub.today/n/mproPpoq6O"
 
 # 36kr热榜爬虫常量
 KR_BASE_URL = "https://36kr.com"
