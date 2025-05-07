@@ -145,7 +145,7 @@ def _extract_article_info_from_36kr(element: BeautifulSoup, element_type, order)
     title_element = element.select_one(".article-item-title.weight-bold")
     article_info["title"] = title_element.text
     article_info["url"] = _processUrl(title_element.get("href", ""))
-    image_element = element.select_one(".scaleBig img")
+    image_element = element.select_one("img.scaleBig")
     article_info["photo_url"] = image_element.get("src") if image_element else ""
     article_info["intro"] = element.select_one(".article-item-description").text
     author_element = element.select_one(".kr-flow-bar-author")
