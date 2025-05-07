@@ -271,6 +271,9 @@ def get_web_news_from_36kr():
         web_news_elements = soup.select(".information-flow-item")
 
         for index, element in enumerate(web_news_elements, 1):
+            if not element.select("img.scaleBig"):
+                # 如果没有图片链接，则跳过该元素
+                continue
             web_news_info = _extract_article_info_from_36kr(element, "new", index)
             web_news.append(web_news_info)
 
