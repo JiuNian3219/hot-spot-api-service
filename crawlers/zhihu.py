@@ -16,10 +16,8 @@ def get_articles_from_zhihu():
         hot_questions = []
         questions_table = soup.select_one(".jc-c table")
         questions = questions_table.select("tr")
-        print("question", questions)
         for index, item in enumerate(questions, 1):
             trs = item.find_all('td')
-            print(trs)
             if len(trs) < 4:
                 continue
 

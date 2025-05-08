@@ -120,8 +120,10 @@ def subscribe():
     update_user(
         email, subscribed_hotspots=remove_invalid_subscriptions(subscribe_list)
     )
+    
+    user = get_user(email)
 
-    return response_success("更新用户订阅成功")
+    return response_success({ "subscribe_list": user.subscribed_hotspots })
 
 
 @user_bp.route("/update", methods=["PUT"])
@@ -141,4 +143,6 @@ def update_list_display():
     for key, value in config.items():
         new_config[key] = value
     update_user(email, config=new_config)
-    return response_success("更新用户配置成功")
+
+    user = get_user(email)
+    return response_success({"config": user.config})
