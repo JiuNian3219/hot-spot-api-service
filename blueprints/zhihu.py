@@ -7,7 +7,7 @@ from blueprints.utils import response_error, response_success, is_page_out_of_bo
 zhihu_bp = Blueprint("zhihu", __name__, url_prefix="/zhihu")
 
 CORS(
-    zhihu_bp, resources={r"/*": {"origins": ["http://localhost:*"], "methods": ["GET"]}}
+    zhihu_bp, resources={r"/*": {"origins": "http://localhost:5173", "methods": ["GET"], "supports_credentials": True}}
 )
 
 @zhihu_bp.route("/hot", methods=["GET"])

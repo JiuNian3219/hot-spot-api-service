@@ -10,7 +10,7 @@ from blueprints.utils import response_error, response_success, is_page_out_of_bo
 weibo_bp = Blueprint("weibo", __name__, url_prefix="/weibo")
 
 CORS(
-    weibo_bp, resources={r"/*": {"origins": ["http://localhost:*"], "methods": ["GET"]}}
+    weibo_bp, resources={r"/*": {"origins": "http://localhost:5173", "methods": ["GET"], "supports_credentials": True}}
 )
 
 @weibo_bp.route("/top", methods=["GET"])

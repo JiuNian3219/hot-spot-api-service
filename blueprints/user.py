@@ -24,8 +24,9 @@ CORS(
     user_bp,
     resources={
         r"/*": {
-            "origins": ["http://localhost:*"],
+            "origins": ["http://localhost:5173"],
             "methods": ["GET", "POST", "PUT", "DELETE"],
+            "supports_credentials": True,
         }
     },
 )
@@ -39,7 +40,6 @@ def send_code():
     测试地址：http://127.0.0.1:5000/user/code
     """
     email = request.json.get("email")
-    print(email)
     if not email or not is_valid_email(email):
         return response_error("邮箱不合法")
 

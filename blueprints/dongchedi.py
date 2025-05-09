@@ -7,7 +7,7 @@ from blueprints.utils import response_error, response_success, is_page_out_of_bo
 dongchedi_bp = Blueprint("dongchedi", __name__, url_prefix="/dongchedi")
 
 CORS(
-    dongchedi_bp, resources={r"/*": {"origins": ["http://localhost:*"], "methods": ["GET"]}}
+    dongchedi_bp, resources={r"/*": {"origins": "http://localhost:5173", "methods": ["GET"], "supports_credentials": True}}
 )
 
 @dongchedi_bp.route("/hot", methods=["GET"])

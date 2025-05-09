@@ -15,7 +15,7 @@ SECTION_MAP = {
 }
 
 CORS(
-    kr36_bp, resources={r"/*": {"origins": ["http://localhost:*"], "methods": ["GET"]}}
+    kr36_bp, resources={r"/*": {"origins": "http://localhost:5173", "methods": ["GET"], "supports_credentials": True}}
 )
 
 @kr36_bp.route("/<section>", methods=["GET"])

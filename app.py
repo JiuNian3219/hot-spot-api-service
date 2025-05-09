@@ -1,6 +1,7 @@
 import os
 from dotenv import load_dotenv
 from flask import Flask
+from flask_cors import CORS
 from extensions import db, redis_store
 from blueprints.dongchedi import dongchedi_bp
 from blueprints.fxbaogao import fxbaogao_bp
@@ -23,6 +24,17 @@ from tasks.scheduler import init_scheduler
 load_dotenv()
 
 app=Flask(__name__)
+CORS(
+    app,
+    resources={
+        r"/*": {
+            "origins": ["http://localhost:5173"],
+            "supports_credentials": True,
+            "allow_headers": ["Content-Type", "Authorization"],
+            "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+        }
+    },
+)
 
 app.secret_key = os.getenv("SECRET_KEY")
 

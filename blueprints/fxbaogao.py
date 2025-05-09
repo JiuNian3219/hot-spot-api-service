@@ -11,7 +11,7 @@ from blueprints.utils import response_error, response_success, is_page_out_of_bo
 fxbaogao_bp = Blueprint("fxbaogao", __name__, url_prefix="/fxbaogao")
 
 CORS(
-    fxbaogao_bp, resources={r"/*": {"origins": ["http://localhost:*"], "methods": ["GET"]}}
+    fxbaogao_bp, resources={r"/*": {"origins": "http://localhost:5173", "methods": ["GET"], "supports_credentials": True}}
 )
 
 

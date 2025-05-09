@@ -11,7 +11,7 @@ from blueprints.utils import response_error, response_success, is_page_out_of_bo
 xfz_bp = Blueprint("xfz", __name__, url_prefix="/xfz")
 
 CORS(
-    xfz_bp, resources={r"/*": {"origins": ["http://localhost:*"], "methods": ["GET"]}}
+    xfz_bp, resources={r"/*": {"origins": "http://localhost:5173", "methods": ["GET"], "supports_credentials": True}}
 )
 
 @xfz_bp.route("/hot", methods=["GET"])

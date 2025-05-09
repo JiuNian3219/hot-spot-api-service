@@ -14,7 +14,7 @@ from blueprints.utils import response_error, response_success, is_page_out_of_bo
 ithome_bp = Blueprint("ithome", __name__, url_prefix="/ithome")
 
 CORS(
-    ithome_bp, resources={r"/*": {"origins": ["http://localhost:*"], "methods": ["GET"]}}
+    ithome_bp, resources={r"/*": {"origins": "http://localhost:5173", "methods": ["GET"], "supports_credentials": True}}
 )
 
 

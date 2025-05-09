@@ -7,7 +7,7 @@ from blueprints.utils import response_error, response_success, is_page_out_of_bo
 douyin_bp = Blueprint("douyin", __name__, url_prefix="/douyin")
 
 CORS(
-    douyin_bp, resources={r"/*": {"origins": ["http://localhost:*"], "methods": ["GET"]}}
+    douyin_bp, resources={r"/*": {"origins": "http://localhost:5173", "methods": ["GET"], "supports_credentials": True}}
 )
 
 @douyin_bp.route("/hot", methods=["GET"])
