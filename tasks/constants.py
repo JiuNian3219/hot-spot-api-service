@@ -78,4 +78,10 @@ PLATFORM_SCHEDULE = {
         "id": "kr36",
         "name": "抓取36氪数据",
     },
+    "定时删除": {
+        "func_path": "services.hotspot.delete_old_hotspot_data",
+        "interval": {"hours": 2},
+        "id": "data-delete",
+        "name": "定时删除旧数据",
+    },
 }

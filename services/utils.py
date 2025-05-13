@@ -49,6 +49,13 @@ def prepare_hotspot_data(
     return result
 
 def format_paginated_result(paginate) -> dict:
+    """格式化分页结果
+    Parameters:
+        paginate: SQLAlchemy分页对象
+        
+    Returns:
+        dict: 格式化后的分页结果
+    """
     return {
         "pages": paginate.pages,
         "page": paginate.page,

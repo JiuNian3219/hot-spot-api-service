@@ -67,6 +67,7 @@ init_scheduler(app)
 @app.errorhandler(Exception)
 def handle_exception(e):
     """全局异常处理"""
+    print("发生异常:", e)
     return {"msg": "服务器错误", "success": False, "data": None}, 500
 
 if __name__=='__main__':
