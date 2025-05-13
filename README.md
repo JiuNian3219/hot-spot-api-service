@@ -97,3 +97,5 @@ python app.py
   ![image](./doc/image/venv-1.jpg)
 
 - 开发时请启动debug模式，[启动教程](https://blog.csdn.net/QAQterrible/article/details/114435486?fromshare=blogdetail&sharetype=blogdetail&sharerId=114435486&sharerefer=PC&sharesource=m0_74187645&sharefrom=from_link)
+
+- 请保证拥有版本号为[136.0.7103.93]的谷歌浏览器
