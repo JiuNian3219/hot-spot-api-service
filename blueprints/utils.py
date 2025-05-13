@@ -34,7 +34,7 @@ def response_success(data):
     """
     return jsonify({
         "success": True,
-        "message": "",
+        "msg": "",
         "data": data
     })
 
@@ -42,7 +42,7 @@ def response_error(message):
     """错误响应格式化函数
 
     Parameters:
-        message: 错误信息
+        msg: 错误信息
         code: 错误码
 
     Returns:
@@ -50,7 +50,7 @@ def response_error(message):
     """
     return jsonify({
         "success": False,
-        "message": message,
+        "msg": message,
         "data": None
     })
 
