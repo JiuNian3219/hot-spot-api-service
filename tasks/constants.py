@@ -74,7 +74,7 @@ PLATFORM_SCHEDULE = {
     },
     "36氪": {
         "func_path": "services.kr36.fetch_kr36_hotspot_to_db",
-        "interval": {"minutes": 20},
+        "interval": {"hours": 1},
         "id": "kr36",
         "name": "抓取36氪数据",
     },

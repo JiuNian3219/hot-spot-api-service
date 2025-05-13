@@ -7,6 +7,22 @@ CONFIG_VALUE_MAP = {
     "open_in_new_window": [True, False],
 }
 
+# 网站key转换
+PLATFORM_KEY_MAP = {
+    "fxBaoGao": PLATFORM_CONFIG["发现报告"]["id"],
+    "xlWeiBo": PLATFORM_CONFIG["微博"]["id"],
+    "zh": PLATFORM_CONFIG["知乎"]["id"],
+    "dcDi": PLATFORM_CONFIG["懂车帝"]["id"],
+    "itZhiJia": PLATFORM_CONFIG["IT之家"]["id"],
+    "dy": PLATFORM_CONFIG["抖音热搜"]["id"],
+    "ssPai": PLATFORM_CONFIG["少数派"]["id"],
+    "36kr": PLATFORM_CONFIG["36氪"]["id"],
+    "txXinWen": PLATFORM_CONFIG["腾讯新闻"]["id"],
+    "bdTieBa": PLATFORM_CONFIG["百度贴吧"]["id"],
+    "ppXinWen": PLATFORM_CONFIG["澎湃新闻"]["id"],
+    "xfZuo": PLATFORM_CONFIG["小饭桌"]["id"],
+}
+
 def response_success(data):
     """成功响应格式化函数
 
@@ -79,7 +95,7 @@ def remove_invalid_subscriptions(subscriptions: list) -> list:
     Returns:
         剔除后的订阅项列表
     """
-    return [sub for sub in subscriptions if _check_subscription_exists(sub)]
+    return [sub for sub in subscriptions if _check_subscription_exists(PLATFORM_KEY_MAP.get(sub, sub))]
 
 def remove_invalid_config(config: dict) -> dict:
     """剔除不存在的配置项
